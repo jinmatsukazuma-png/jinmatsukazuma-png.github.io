@@ -25,7 +25,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--basalt);
+  background: var(--bg, var(--basalt));
   color: var(--quartz);
   font-family: var(--sans);
   font-weight: 300;
@@ -45,7 +45,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px var(--gutter);
-  background: linear-gradient(to bottom, rgba(27,26,24,0.85), rgba(27,26,24,0));
+  background: linear-gradient(to bottom, var(--bg, var(--basalt)), transparent);
 }
 .logo { display: flex; align-items: baseline; gap: 14px; }
 .logo-brush { height: 32px; width: auto; }
@@ -80,7 +80,7 @@ h1, h2, h3 { margin: 0; font-weight: 500; }
   position: absolute; inset: 0;
   background:
     radial-gradient(ellipse at center, rgba(27,26,24,0.35) 0%, rgba(27,26,24,0.75) 70%),
-    linear-gradient(to bottom, rgba(27,26,24,0.2) 60%, var(--basalt) 100%);
+    linear-gradient(to bottom, rgba(27,26,24,0.2) 60%, var(--bg, var(--basalt)) 100%);
 }
 .hero-inner { position: relative; z-index: 1; padding: 0 var(--gutter); }
 .eyebrow { font-size: 11px; color: var(--quartz); opacity: .75; margin-bottom: 28px; }
@@ -117,12 +117,7 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .manifesto-text p { margin: 0; }
 .manifesto-text .gap { margin-left: 1.2em; }
 .manifesto-text .strong { font-size: 1.25em; font-weight: 600; }
-.seal {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: 46px; height: 76px; flex-shrink: 0;
-  border: 1.5px solid var(--accent); color: var(--accent);
-  font-family: var(--brush); font-size: 20px; line-height: 1.2;
-}
+.seal { width: 72px; height: auto; flex-shrink: 0; }
 
 /* ---------- 層（共通） ---------- */
 .stratum, .contact {
@@ -147,7 +142,6 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 /* 写真の枠 */
 .img-frame { margin: 0; overflow: hidden; background: var(--basalt-2); }
 .img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s ease; }
-.img-frame:hover img { transform: scale(1.03); }
 .img-frame figcaption { font-size: 10px; color: var(--feldspar); padding: 10px 0 0; background: var(--basalt); }
 .two-col .img-frame img { aspect-ratio: 4 / 5; }
 
@@ -177,14 +171,9 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .curve-divider.is-visible polyline { stroke-dashoffset: 0; }
 .curve-note { font-size: 10px; color: var(--feldspar); text-align: right; margin-top: 8px; }
 
-/* 静寂の帯 */
+/* 苔と水の帯 */
 .band { position: relative; margin: 120px 0 0; height: 70vh; min-height: 380px; overflow: hidden; }
 .band img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) brightness(0.8); }
-.band figcaption {
-  position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%);
-  writing-mode: vertical-rl; font-family: var(--mincho); font-size: clamp(20px, 2.4vw, 30px);
-  letter-spacing: 0.5em; text-shadow: 0 0 24px rgba(0,0,0,0.6);
-}
 
 /* 理と火：外と内 */
 .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
@@ -198,16 +187,6 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .spec li { display: flex; gap: 28px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .spec .mono { color: var(--accent); font-size: 12px; }
 .note { color: var(--feldspar); font-size: 14px; }
-
-/* 実験記録 */
-.lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.lab-card { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 32px 28px; display: flex; flex-direction: column; }
-.lab-no { font-size: 11px; color: var(--accent); margin-bottom: 20px; }
-.lab-card h3 { font-family: var(--mincho); font-size: 19px; letter-spacing: 0.12em; margin-bottom: 14px; }
-.lab-card p:not(.lab-no) { font-size: 14px; color: #d6d1c7; flex: 1; }
-.lab-data { display: flex; gap: 16px; margin: 12px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--feldspar); }
-.lab-data dt, .lab-data dd { margin: 0; }
-.lab-data dd { color: var(--quartz); }
 
 /* 作品 */
 .works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 64px 48px; }
@@ -224,8 +203,62 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .contact-list a { border-bottom: 1px solid var(--accent); transition: color .3s; }
 .contact-list a:hover { color: var(--accent); }
 
+.qr { margin: 48px 0 0; display: flex; align-items: center; gap: 24px; }
+.qr img { width: 140px; height: 140px; background: #fff; padding: 10px; border-radius: 2px; }
+.qr figcaption { font-size: 10px; color: var(--feldspar); }
+
+/* ---------- 暖簾 ---------- */
+.noren-stage { position: relative; height: 190vh; z-index: 2; }
+.noren-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.noren-behind { text-align: center; }
+.noren-title { font-family: var(--mincho); font-weight: 500; font-size: clamp(44px, 7vw, 88px); letter-spacing: 0.5em; margin-right: -0.5em; line-height: 1.3; }
+.noren-behind .sub { margin-top: 12px; display: block; }
+.noren { position: absolute; inset: 0 0 18vh 0; display: flex; gap: 6px; padding: 0 4vw; perspective: 1200px; pointer-events: none; }
+.noren-rod { position: absolute; left: 2vw; right: 2vw; top: 0; height: 10px; background: linear-gradient(#5a4a3a, #2e261e); box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 2; border-radius: 0 0 3px 3px; }
+.noren-panel {
+  --p: 0; --side: -1;
+  position: relative; flex: 1; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #24333a 0%, #1c282e 100%);
+  box-shadow: inset 0 -30px 40px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.4);
+  transform-origin: 50% 0;
+  transform:
+    translateX(calc(var(--side) * var(--p) * var(--reach) * 1%))
+    rotate(calc(var(--side) * var(--p) * 9deg))
+    rotateY(calc(var(--side) * var(--p) * -35deg));
+  opacity: calc(1 - max(0, var(--p) - 0.75) * 4);
+}
+/* 外側の2枚は大きく、内側の2枚は小さく左右へ払う（子要素1つ目は竿） */
+.noren-panel:nth-child(2) { --side: -1; --reach: 130; }
+.noren-panel:nth-child(3) { --side: -1; --reach: 60; }
+.noren-panel:nth-child(4) { --side: 1;  --reach: 60; }
+.noren-panel:nth-child(5) { --side: 1;  --reach: 130; }
+.noren-print {
+  position: absolute; top: 0; bottom: 0; width: calc(400% + 18px);
+  left: calc(var(--i) * (-100% - 6px));
+  background: url(../images/kamon.webp) center 42% / min(34vmin, 300px) no-repeat;
+  opacity: 0.92;
+}
+.roots { border-top: none; padding-top: 60px; }
+.footer-kamon { width: 40px; height: auto; margin: 0 auto 16px; opacity: 0.6; }
+
 .site-footer { padding: 60px var(--gutter); text-align: center; border-top: 1px solid var(--line); }
 .site-footer p { font-size: 10px; color: var(--feldspar); margin: 0; }
+
+/* ---------- スクロール連動 ---------- */
+main { position: relative; overflow: clip; }
+/* B 鉱脈の線 */
+.vein-line { position: absolute; left: calc(var(--gutter) * 0.5); top: 0; width: 40px; pointer-events: none; z-index: 0; overflow: visible; }
+.vein-line path { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .55; vector-effect: non-scaling-stroke; }
+.vein-line circle { fill: var(--accent); }
+.stratum, .contact, .curve-divider, .band { position: relative; z-index: 1; }
+/* C 写真のせり上がり */
+.band img { transform: scale(1.12); }
+/* D 見出しの文字ずれ */
+.split-ch { display: inline-block; transform: translate(var(--dx, 0), 0.7em); opacity: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity 1.2s ease; transition-delay: var(--d, 0s); }
+.is-visible .split-ch { transform: none; opacity: 1; }
 
 /* ---------- 浮かび上がる動き ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.4s ease, transform 1.4s ease; }
@@ -237,11 +270,19 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
   .curve-divider polyline { stroke-dashoffset: 0; transition: none; }
   .scroll-cue::after { animation: none; }
   .img-frame img { transition: none; }
+  .split-ch { transform: none; opacity: 1; transition: none; }
+  .vein-line { display: none; }
+  .noren { display: none; }
+  .noren-stage { height: auto; }
+  .noren-sticky { position: static; height: auto; padding: 120px 0 0; }
 }
 
 /* ---------- タブレット・スマホ ---------- */
 @media (max-width: 960px) {
   .depth-meter { display: none; }
+  .vein-line { left: 6px; }
+  .noren { padding: 0 2vw; gap: 4px; }
+  .noren-print { width: calc(400% + 12px); left: calc(var(--i) * (-100% - 4px)); }
   .two-col, .contrast { grid-template-columns: 1fr; gap: 48px; }
   .three-col { grid-template-columns: 1fr; gap: 40px; }
 }
@@ -267,6 +308,5 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
   .stratum-head { margin-bottom: 48px; }
   .timeline li, .contact-list div { grid-template-columns: 80px 1fr; gap: 16px; }
   .works-grid { grid-template-columns: 1fr; gap: 48px; }
-  .lab-grid { grid-template-columns: 1fr; }
   .band { height: 50vh; }
 }

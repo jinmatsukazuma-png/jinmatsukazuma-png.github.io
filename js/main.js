@@ -90,7 +90,9 @@
   dot.setAttribute('r', '2.5'); vein.appendChild(path); vein.appendChild(dot); mainEl.appendChild(vein);
   var veinTop = 0, veinH = 0, len = 0;
   function buildVein() {
-    veinTop = startEl.offsetTop; veinH = endEl.offsetTop + endEl.offsetHeight * 0.5 - veinTop;
+    vein.style.height = '0px';
+    veinTop = startEl.offsetTop;
+    veinH = Math.max(1, Math.min(endEl.offsetTop + endEl.offsetHeight * 0.5, mainEl.offsetHeight) - veinTop);
     vein.style.top = veinTop + 'px'; vein.style.height = veinH + 'px';
     vein.setAttribute('viewBox', '0 0 40 ' + veinH);
     var d = 'M20 0'; var step = 160;
@@ -104,11 +106,22 @@
   }
 
   // C 写真のせり上がり
-  var imgs = document.querySelectorAll('.img-frame img, .band img');
+  var imgs = document.querySelectorAll('.band img');
+
+  // 暖簾：ステージを通過する割合で左右に払う
+  var stage = document.getElementById('noren');
+  var panels = document.querySelectorAll('.noren-panel');
 
   var ticking = false;
   function onScroll() {
     var y = window.scrollY, vh = window.innerHeight;
+    if (stage) {
+      var st = stage.getBoundingClientRect();
+      var np = Math.max(0, Math.min(1, -st.top / (stage.offsetHeight - vh)));
+      var eased = np < 0.15 ? 0 : Math.min(1, (np - 0.15) / 0.7);
+      eased = eased * eased * (3 - 2 * eased);
+      panels.forEach(function (pn) { pn.style.setProperty('--p', eased.toFixed(3)); });
+    }
     var max = document.documentElement.scrollHeight - vh;
     document.body.style.setProperty('--bg', bgAt(max > 0 ? Math.min(1, y / max) : 0));
 
@@ -131,5 +144,12 @@
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', function () { buildVein(); req(); });
   window.addEventListener('load', function () { buildVein(); req(); });
+  if ('ResizeObserver' in window) {
+    var lastH = 0;
+    new ResizeObserver(function () {
+      var hNow = mainEl.offsetHeight;
+      if (Math.abs(hNow - lastH) > 2) { lastH = hNow; buildVein(); req(); }
+    }).observe(mainEl);
+  }
   buildVein(); onScroll();
 })();

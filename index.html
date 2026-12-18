@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -23,10 +23,9 @@
   </a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">MENU</button>
   <nav id="nav" class="nav">
-    <a href="#roots"><span class="mono">−10m</span>系譜</a>
+    <a href="#noren"><span class="mono">−10m</span>系譜</a>
     <a href="#turn"><span class="mono">−30m</span>転身</a>
     <a href="#philosophy"><span class="mono">−60m</span>理と火</a>
-    <a href="#lab"><span class="mono">−90m</span>実験記録</a>
     <a href="#works"><span class="mono">−120m</span>作品</a>
     <a href="#contact"><span class="mono">↑</span>連絡</a>
   </nav>
@@ -81,14 +80,25 @@
 </section>
 
 <!-- ===== −10m 系譜 ===== -->
-<section id="roots" class="stratum" data-depth="−10m">
-  <div class="stratum-head with-kamon reveal">
-    <div>
+<!-- 暖簾：スクロールで左右に分かれ、系譜の章へくぐる -->
+<div class="noren-stage" id="noren" data-depth="−10m">
+  <div class="noren-sticky">
+    <div class="noren-behind">
       <p class="depth-tag mono">−10m ／ STRATUM 01</p>
-      <h2>系譜<span class="sub">血脈と土地の記憶</span></h2>
+      <h2 class="noren-title">系譜</h2>
+      <p class="sub">血脈と土地の記憶</p>
     </div>
-    <img class="kamon" src="images/kamon.webp" alt="甚松家の家紋" width="640" height="640" loading="lazy">
+    <div class="noren" role="img" aria-label="甚松家の家紋を染め抜いた暖簾">
+      <div class="noren-rod"></div>
+      <div class="noren-panel" style="--i:0"><div class="noren-print"></div></div>
+      <div class="noren-panel" style="--i:1"><div class="noren-print"></div></div>
+      <div class="noren-panel" style="--i:2"><div class="noren-print"></div></div>
+      <div class="noren-panel" style="--i:3"><div class="noren-print"></div></div>
+    </div>
   </div>
+</div>
+
+<section id="roots" class="stratum roots" data-depth="−10m">
 
   <div class="two-col">
     <div class="col-text reveal">
@@ -165,10 +175,9 @@
   <p class="mono curve-note">FIRING CURVE ― 模式</p>
 </div>
 
-<!-- ===== 静寂（帯） ===== -->
+<!-- ===== 苔と水（帯） ===== -->
 <figure class="band reveal">
   <img src="images/moss.webp" alt="苔むした筧から水が落ち、水面に輪が広がる" loading="lazy">
-  <figcaption>静寂を盛る。</figcaption>
 </figure>
 
 <!-- ===== −60m 理と火 ===== -->
@@ -202,50 +211,6 @@
       <li><span class="mono">04</span>二重構造による断熱性</li>
     </ul>
     <p class="note">荒ぶる造形のうちに、使い手への徹底した配慮と機能設計を貫く。</p>
-  </div>
-</section>
-
-<!-- ===== −90m 実験記録 ===== -->
-<section id="lab" class="stratum" data-depth="−90m">
-  <div class="stratum-head reveal">
-    <p class="depth-tag mono">−90m ／ STRATUM 04</p>
-    <h2>実験記録<span class="sub">偶然を、必然へ引き寄せる</span></h2>
-  </div>
-
-  <p class="lead wide reveal">勘や経験則だけに頼らない。<br>掘り、測り、焼き、確かめる。偶然を、必然に変えるまで。</p>
-
-  <!-- 数値は実データが揃い次第、各 .lab-data に追記してください -->
-  <div class="lab-grid">
-    <article class="lab-card reveal">
-      <p class="mono lab-no">LAB.01</p>
-      <h3>ガラスの融点制御</h3>
-      <p>釉の調合で融ける温度を設計し、肌の表情を狙って引き出す。</p>
-      <dl class="lab-data mono"><dt>PARAM</dt><dd>MELTING POINT</dd></dl>
-    </article>
-    <article class="lab-card reveal">
-      <p class="mono lab-no">LAB.02</p>
-      <h3>亜鉛結晶の成長</h3>
-      <p>温度の上げ下げと保持の時間を組み立て、結晶の育ち方を制御する。</p>
-      <dl class="lab-data mono"><dt>PARAM</dt><dd>GROWTH PROFILE</dd></dl>
-    </article>
-    <article class="lab-card reveal">
-      <p class="mono lab-no">LAB.03</p>
-      <h3>熱膨張差による貫入</h3>
-      <p>素地と釉の縮み方の差を読み、入るひびを景色として設計する。</p>
-      <dl class="lab-data mono"><dt>PARAM</dt><dd>THERMAL EXPANSION</dd></dl>
-    </article>
-    <article class="lab-card reveal">
-      <p class="mono lab-no">LAB.04</p>
-      <h3>ボーメ度とCMC</h3>
-      <p>釉の濃度と、つなぎ材の量を数値で管理し、再現できる掛かりにする。</p>
-      <dl class="lab-data mono"><dt>PARAM</dt><dd>°Bé ／ CMC BINDER</dd></dl>
-    </article>
-    <article class="lab-card reveal">
-      <p class="mono lab-no">LAB.05</p>
-      <h3>サヤ鉢による焼成</h3>
-      <p>器を鉢で囲って焼き、炎や灰の当たり方とリスクを制御する。</p>
-      <dl class="lab-data mono"><dt>PARAM</dt><dd>SAGGAR FIRING</dd></dl>
-    </article>
   </div>
 </section>
 
@@ -297,6 +262,6 @@
   <p class="mono">© 甚松一真 JINMATSU KAZUMA</p>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>
