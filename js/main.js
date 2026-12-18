@@ -90,6 +90,7 @@
   dot.setAttribute('r', '2.5'); vein.appendChild(path); vein.appendChild(dot); mainEl.appendChild(vein);
   var veinTop = 0, veinH = 0, len = 0;
   function buildVein() {
+    sizeNoren();
     vein.style.height = '0px';
     veinTop = startEl.offsetTop;
     veinH = Math.max(1, Math.min(endEl.offsetTop + endEl.offsetHeight * 0.5, mainEl.offsetHeight) - veinTop);
@@ -111,6 +112,14 @@
   // 暖簾：ステージを通過する割合で左右に払う
   var stage = document.getElementById('noren');
   var panels = document.querySelectorAll('.noren-panel');
+  var norenEl = document.querySelector('.noren');
+  var behindEl = document.querySelector('.noren-behind');
+  function sizeNoren() {
+    if (!norenEl || !behindEl) return;
+    var top = norenEl.parentElement.getBoundingClientRect().top;
+    var bottom = behindEl.getBoundingClientRect().bottom;
+    norenEl.style.setProperty('--noren-h', Math.ceil(bottom - top + 32) + 'px');
+  }
 
   var ticking = false;
   function onScroll() {
@@ -125,7 +134,6 @@
       var eased = np < 0.15 ? 0 : Math.min(1, (np - 0.15) / 0.7);
       eased = eased * eased * (3 - 2 * eased);
       panels.forEach(function (pn) { pn.style.setProperty('--p', eased.toFixed(3)); });
-      stage.style.setProperty('--reveal', Math.min(1, eased * 1.6).toFixed(3));
     }
     var max = document.documentElement.scrollHeight - vh;
     document.body.style.setProperty('--bg', bgAt(max > 0 ? Math.min(1, y / max) : 0));

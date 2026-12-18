@@ -210,7 +210,7 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 /* ---------- 暖簾 ---------- */
 .noren-stage { position: relative; height: 200vh; z-index: 2; }
 .noren-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
-.noren-behind { width: 100%; max-width: var(--max); margin: 0 auto; padding: 72px var(--gutter) 0; opacity: var(--reveal, 0); transition: opacity .2s linear; }
+.noren-behind { width: 100%; max-width: var(--max); margin: 0 auto; padding: 72px var(--gutter) 0; }
 .noren-head { margin-bottom: 40px; }
 .noren-title {
   font-family: var(--mincho); font-weight: 500; font-size: clamp(30px, 3.6vw, 44px);
@@ -220,8 +220,8 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .noren-content { gap: 64px; align-items: center; }
 .noren-content .img-frame img { aspect-ratio: 4 / 3; max-height: 58vh; }
 .noren-content .col-text p:not(.lead) { font-size: 14px; }
-/* 暖簾：奥の内容を覆い、払うと現れる */
-.noren { position: absolute; left: 0; right: 0; top: 0; height: 100%; display: flex; gap: 6px; padding: 0 4vw; perspective: 1200px; pointer-events: none; }
+/* 暖簾：奥の内容がちょうど隠れる高さ（JSで計算） */
+.noren { position: absolute; left: 0; right: 0; top: 0; height: var(--noren-h, 100%); display: flex; gap: 6px; padding: 0 4vw; perspective: 1200px; pointer-events: none; }
 .noren-rod { position: absolute; left: 2vw; right: 2vw; top: 0; height: 10px; background: linear-gradient(#5a4a3a, #2e261e); box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 2; border-radius: 0 0 3px 3px; }
 .noren-panel {
   --p: 0; --side: -1;
@@ -295,7 +295,6 @@ main { position: relative; overflow: clip; }
   .noren-stage { height: auto; }
   .noren-sticky { position: relative; height: auto; display: block; }
   .noren-behind { padding-top: 90px; }
-  .noren { height: 100vh; height: 100svh; }
   .noren-content .img-frame img { max-height: none; }
   .two-col, .contrast { grid-template-columns: 1fr; gap: 48px; }
   .three-col { grid-template-columns: 1fr; gap: 40px; }
