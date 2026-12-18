@@ -208,12 +208,20 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .qr figcaption { font-size: 10px; color: var(--feldspar); }
 
 /* ---------- 暖簾 ---------- */
-.noren-stage { position: relative; height: 190vh; z-index: 2; }
-.noren-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
-.noren-behind { text-align: center; }
-.noren-title { font-family: var(--mincho); font-weight: 500; font-size: clamp(44px, 7vw, 88px); letter-spacing: 0.5em; margin-right: -0.5em; line-height: 1.3; }
-.noren-behind .sub { margin-top: 12px; display: block; }
-.noren { position: absolute; inset: 0 0 18vh 0; display: flex; gap: 6px; padding: 0 4vw; perspective: 1200px; pointer-events: none; }
+.noren-stage { position: relative; height: 200vh; z-index: 2; }
+.noren-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.noren-behind { width: 100%; max-width: var(--max); margin: 0 auto; padding: 72px var(--gutter) 0; }
+.noren-head { margin-bottom: 40px; }
+.noren-title {
+  font-family: var(--mincho); font-weight: 500; font-size: clamp(30px, 3.6vw, 44px);
+  letter-spacing: 0.25em; line-height: 1.4;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px;
+}
+.noren-content { gap: 64px; align-items: center; }
+.noren-content .img-frame img { aspect-ratio: 4 / 3; max-height: 58vh; }
+.noren-content .col-text p:not(.lead) { font-size: 14px; }
+/* 暖簾：上半分に掛かる */
+.noren { position: absolute; left: 0; right: 0; top: 0; height: 52vh; display: flex; gap: 6px; padding: 0 4vw; perspective: 1200px; pointer-events: none; }
 .noren-rod { position: absolute; left: 2vw; right: 2vw; top: 0; height: 10px; background: linear-gradient(#5a4a3a, #2e261e); box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 2; border-radius: 0 0 3px 3px; }
 .noren-panel {
   --p: 0; --side: -1;
@@ -238,7 +246,7 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .noren-print {
   position: absolute; top: 0; bottom: 0; width: calc(400% + 18px);
   left: calc(var(--i) * (-100% - 6px));
-  background: url(../images/kamon.webp) center 42% / min(34vmin, 300px) no-repeat;
+  background: url(../images/kamon.webp) center 50% / min(22vmin, 190px) no-repeat;
   opacity: 0.92;
 }
 .roots { border-top: none; padding-top: 60px; }
@@ -274,7 +282,7 @@ main { position: relative; overflow: clip; }
   .vein-line { display: none; }
   .noren { display: none; }
   .noren-stage { height: auto; }
-  .noren-sticky { position: static; height: auto; padding: 120px 0 0; }
+  .noren-sticky { position: static; height: auto; }
 }
 
 /* ---------- タブレット・スマホ ---------- */
@@ -283,6 +291,11 @@ main { position: relative; overflow: clip; }
   .vein-line { left: 6px; }
   .noren { padding: 0 2vw; gap: 4px; }
   .noren-print { width: calc(400% + 12px); left: calc(var(--i) * (-100% - 4px)); }
+  .noren-stage { height: auto; }
+  .noren-sticky { position: relative; height: auto; display: block; }
+  .noren-behind { padding-top: 90px; }
+  .noren { height: 46vh; }
+  .noren-content .img-frame img { max-height: none; }
   .two-col, .contrast { grid-template-columns: 1fr; gap: 48px; }
   .three-col { grid-template-columns: 1fr; gap: 40px; }
 }

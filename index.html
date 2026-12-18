@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -84,9 +84,23 @@
 <div class="noren-stage" id="noren" data-depth="−10m">
   <div class="noren-sticky">
     <div class="noren-behind">
-      <p class="depth-tag mono">−10m ／ STRATUM 01</p>
-      <h2 class="noren-title">系譜</h2>
-      <p class="sub">血脈と土地の記憶</p>
+      <div class="noren-head">
+        <p class="depth-tag mono">−10m ／ STRATUM 01</p>
+        <h2 class="noren-title">系譜<span class="sub">血脈と土地の記憶</span></h2>
+      </div>
+      <div class="two-col noren-content">
+        <div class="col-text">
+          <p class="lead">やきものの街・瀬戸。<br>その土と石を、掘り出す側の一族がいた。</p>
+          <p>かつて「山甚大学鉱山」を営んだ本家筋。粘土、珪石、長石――陶磁器の原料となる土と鉱物そのものを掘り出し、瀬戸の窯業の根幹を支えてきた。</p>
+          <p>社名の「大学」は、その地にかつて東京大学の演習林が営む鉱山があったことの名残である。</p>
+          <p>甚松一真は、その分家の三代目として生まれた。</p>
+          <p>先代・甚松から受け継がれながら、途絶えていた屋号「甚松」。その名を自らに冠し、再び定義し直す。先人が掘り当てた大地の記憶を、現代の造形へと昇華させるために。</p>
+        </div>
+        <figure class="img-frame">
+          <img src="images/roots.webp" alt="瀬戸の珪砂鉱山跡。白い採掘跡と青緑の水たまりが広がる" loading="lazy">
+          <figcaption class="mono">SETO ― 鉱山跡</figcaption>
+        </figure>
+      </div>
     </div>
     <div class="noren" role="img" aria-label="甚松家の家紋を染め抜いた暖簾">
       <div class="noren-rod"></div>
@@ -99,21 +113,6 @@
 </div>
 
 <section id="roots" class="stratum roots" data-depth="−10m">
-
-  <div class="two-col">
-    <div class="col-text reveal">
-      <p class="lead">やきものの街・瀬戸。<br>その土と石を、掘り出す側の一族がいた。</p>
-      <p>かつて「山甚大学鉱山」を営んだ本家筋。粘土、珪石、長石――陶磁器の原料となる土と鉱物そのものを掘り出し、瀬戸の窯業の根幹を支えてきた。</p>
-      <p>社名の「大学」は、その地にかつて東京大学の演習林が営む鉱山があったことの名残である。</p>
-      <p>甚松一真は、その分家の三代目として生まれた。</p>
-      <p>先代・甚松から受け継がれながら、途絶えていた屋号「甚松」。その名を自らに冠し、再び定義し直す。先人が掘り当てた大地の記憶を、現代の造形へと昇華させるために。</p>
-    </div>
-    <figure class="img-frame reveal">
-      <img src="images/roots.webp" alt="瀬戸の珪砂鉱山跡。白い採掘跡と青緑の水たまりが広がる" loading="lazy">
-      <figcaption class="mono">SETO ― 鉱山跡</figcaption>
-    </figure>
-  </div>
-
   <!-- 年表：年が分かれば data 部分に追記してください -->
   <ol class="timeline reveal">
     <li>
@@ -262,6 +261,6 @@
   <p class="mono">© 甚松一真 JINMATSU KAZUMA</p>
 </footer>
 
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

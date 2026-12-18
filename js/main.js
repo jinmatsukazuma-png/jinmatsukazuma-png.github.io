@@ -117,7 +117,11 @@
     var y = window.scrollY, vh = window.innerHeight;
     if (stage) {
       var st = stage.getBoundingClientRect();
-      var np = Math.max(0, Math.min(1, -st.top / (stage.offsetHeight - vh)));
+      var span = stage.offsetHeight - vh;
+      // PC：画面に固定して払う／スマホ：画面上部に近づくほど払う
+      var np = span > vh * 0.3
+        ? Math.max(0, Math.min(1, -st.top / span))
+        : Math.max(0, Math.min(1, (vh * 0.05 - st.top) / (vh * 0.55)));
       var eased = np < 0.15 ? 0 : Math.min(1, (np - 0.15) / 0.7);
       eased = eased * eased * (3 - 2 * eased);
       panels.forEach(function (pn) { pn.style.setProperty('--p', eased.toFixed(3)); });
