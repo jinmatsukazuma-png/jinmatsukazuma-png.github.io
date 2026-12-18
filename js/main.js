@@ -125,6 +125,7 @@
       var eased = np < 0.15 ? 0 : Math.min(1, (np - 0.15) / 0.7);
       eased = eased * eased * (3 - 2 * eased);
       panels.forEach(function (pn) { pn.style.setProperty('--p', eased.toFixed(3)); });
+      stage.style.setProperty('--reveal', Math.min(1, eased * 1.6).toFixed(3));
     }
     var max = document.documentElement.scrollHeight - vh;
     document.body.style.setProperty('--bg', bgAt(max > 0 ? Math.min(1, y / max) : 0));
