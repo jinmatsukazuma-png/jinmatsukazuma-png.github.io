@@ -54,7 +54,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // D 見出しの文字を1字ずつに分ける（先頭のテキストのみ）
-  document.querySelectorAll('.stratum h2, .contact h2').forEach(function (h) {
+  document.querySelectorAll('.stratum-head h2').forEach(function (h) {
     var node = h.firstChild;
     if (!node || node.nodeType !== 3) return;
     var text = node.textContent; var frag = document.createDocumentFragment();

@@ -252,6 +252,18 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .roots { border-top: none; padding-top: 60px; }
 .footer-kamon { width: 40px; height: auto; margin: 0 auto 16px; opacity: 0.6; }
 
+/* 釉薬ツールへの導線 */
+.tool { padding-top: 40px; padding-bottom: 40px; }
+.tool-card { display: block; border: 1px solid var(--line); padding: 40px 44px; transition: border-color .4s, background .4s; }
+.tool-card:hover { border-color: var(--accent); background: rgba(134,170,162,0.05); }
+.tool .tool-title { font-family: var(--mincho); font-weight: 500; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: 0.15em; line-height: 1.6; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 14px; }
+.tool-text { font-size: 14px; color: #d6d1c7; max-width: 640px; margin: 0; }
+.tool-go { display: inline-block; margin-top: 20px; font-size: 11px; color: var(--accent); }
+.footer-links { margin: 0 0 10px !important; font-size: 11px; }
+.footer-links a { color: var(--feldspar); border-bottom: 1px solid var(--line); }
+.footer-links a:hover { color: var(--accent); }
+@media (max-width: 760px) { .tool-card { padding: 28px 22px; } }
+
 .site-footer { padding: 60px var(--gutter); text-align: center; border-top: 1px solid var(--line); }
 .site-footer p { font-size: 10px; color: var(--feldspar); margin: 0; }
 
