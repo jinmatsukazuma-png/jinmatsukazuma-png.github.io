@@ -2,1337 +2,284 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>釉薬の色シミュレーション・ゼーゲル式計算ツール（無料）｜SegerCalc｜陶芸家 甚松一真</title>
-<meta name="description" content="釉薬の色を試せる無料の陶芸ツール。目標の色から酸化鉄・酸化コバルト・酸化銅などの着色剤量を逆算し、ゼーゲル式・重量%換算・原料配合（長石・石灰石・珪石・カオリン）を計算。青磁・天目・乳白釉・マット釉・結晶釉の焼成スケジュールの目安も確認できます。">
-<meta name="keywords" content="釉薬,釉薬 色,釉薬 シミュレーション,釉薬 調合,釉薬 計算,ゼーゲル式,ゼーゲル式 計算,釉薬 配合,釉薬 自作,陶芸 釉薬,発色,酸化鉄,酸化コバルト,酸化銅,青磁釉,天目釉,結晶釉,焼成スケジュール,還元焼成,酸化焼成">
-<link rel="canonical" href="https://jinmatsu.jp/glaze-simulator/">
-<meta name="author" content="甚松一真">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>甚松一真 | JINMATSU KAZUMA</title>
+<meta name="description" content="瀬戸の鉱山の血脈を継ぐ陶芸家・甚松一真。人生を凝結ぶ唯一の一点。">
+<meta name="theme-color" content="#1b1a18">
+<link rel="canonical" href="https://jinmatsu.jp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甚松一真 JINMATSU KAZUMA">
-<meta property="og:title" content="釉薬の色シミュレーション・ゼーゲル式計算ツール（無料）｜SegerCalc">
-<meta property="og:description" content="目標の釉薬の色から着色剤の量を逆算。ゼーゲル式・重量%換算・原料配合・結晶釉の焼成スケジュールまで、ブラウザで無料で試せる陶芸ツール。">
-<meta property="og:url" content="https://jinmatsu.jp/glaze-simulator/">
+<meta property="og:title" content="甚松一真 | 陶芸家 / Born in 1981, Seto.">
+<meta property="og:description" content="瀬戸の鉱山の血脈を継ぐ陶芸家・甚松一真。人生を凝結ぶ唯一の一点。">
+<meta property="og:url" content="https://jinmatsu.jp/">
 <meta property="og:locale" content="ja_JP">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="../images/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "SegerCalc 釉薬の色シミュレーション・ゼーゲル式計算ツール",
-  "url": "https://jinmatsu.jp/glaze-simulator/",
-  "applicationCategory": "DesignApplication",
-  "operatingSystem": "Web",
-  "inLanguage": "ja",
-  "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
-  "description": "釉薬の色から着色剤の量を逆算し、ゼーゲル式・重量%換算・原料配合を計算できる無料の陶芸ツール。結晶釉の焼成スケジュールの目安も表示します。",
-  "author": { "@type": "Person", "name": "甚松一真", "url": "https://jinmatsu.jp/", "jobTitle": "陶芸家" }
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f5f2ec;--surface:#fffef9;--surface2:#f0ede5;
-  --border:rgba(60,50,30,0.12);--border2:rgba(60,50,30,0.22);
-  --text:#1a1610;--text2:#6b6050;--text3:#9e9080;
-  --flux:#2d6a4f;--amp:#1a4a7a;--sil:#8b3a1a;
-  --info-bg:#e8f0f8;--info-txt:#1a4a7a;
-  --warn-bg:#fef3e2;--warn-txt:#8b5e1a;
-  --succ-bg:#e8f5ee;--succ-txt:#1e5c38;
-  --accent:#c8622a;--r:10px;--rl:14px;
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#191510;--surface:#211d18;--surface2:#2c2820;
-    --border:rgba(255,240,210,0.1);--border2:rgba(255,240,210,0.2);
-    --text:#f0e8d8;--text2:#a09080;--text3:#6a5e50;
-    --flux:#5dcaa5;--amp:#85b7eb;--sil:#f0997b;
-    --info-bg:#0c2040;--info-txt:#85b7eb;
-    --warn-bg:#2a1e08;--warn-txt:#efb35a;
-    --succ-bg:#0a2010;--succ-txt:#5dcaa5;
-  }
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6}
-header{background:var(--surface);border-bottom:0.5px solid var(--border2);padding:0 2rem;height:52px;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:200}
-.logo{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--text)}
-.logo span{color:var(--accent)}
-.htabs{display:flex;gap:2px;height:100%;align-items:flex-end}
-.htab{font-family:inherit;font-size:13px;padding:6px 18px;border:none;background:none;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;height:100%;transition:color .15s}
-.htab:hover{color:var(--text)}
-.htab.on{color:var(--text);border-bottom-color:var(--accent);font-weight:500}
-.page{display:none}.page.on{display:block}
-main{max-width:1100px;margin:0 auto;padding:1.5rem 1.5rem 3rem}
-.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
-@media(max-width:760px){.two-col{grid-template-columns:1fr}}
-.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1rem 1.25rem;margin-bottom:.75rem}
-.card:last-child{margin-bottom:0}
-.sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
-.ghdr{font-size:11px;color:var(--text3);margin:8px 0 4px;font-weight:500}
-.hint{font-size:11px;color:var(--text3);margin-top:.4rem}
-.divider{height:0.5px;background:var(--border);margin:.75rem 0}
-
-/* ===== 色から逆算 ===== */
-.color-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
-@media(max-width:760px){.color-layout{grid-template-columns:1fr}}
-.preview-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.25rem 1.5rem;margin-bottom:1rem}
-.preview-top{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem}
-.big-swatch{width:80px;height:80px;border-radius:var(--r);border:0.5px solid rgba(0,0,0,0.1);flex-shrink:0}
-.preview-name{font-size:18px;font-weight:500;color:var(--text);margin-bottom:2px}
-.preview-hsl{font-size:13px;color:var(--text2);font-family:'DM Mono',monospace}
-.strip{display:flex;gap:6px;margin-top:.75rem}
-.strip-chip{flex:1;height:32px;border-radius:6px;border:0.5px solid rgba(0,0,0,0.08)}
-.slider-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.25rem 1.5rem}
-.sl-sec{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:.9rem}
-.sl-row{display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
-.sl-label-wrap{width:84px;flex-shrink:0}
-.sl-name{font-size:13px;color:var(--text2);display:block;line-height:1.2}
-.sl-sub{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;display:block}
-input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
-.sl-val{font-size:13px;font-family:'DM Mono',monospace;color:var(--text);width:40px;text-align:right;flex-shrink:0}
-.sl-sub2{font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;width:52px;text-align:right;flex-shrink:0}
-.sl-hint{font-size:11px;color:var(--text3);margin-top:.5rem}
-.formula-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1.25rem 1.5rem;margin-bottom:1rem}
-.card-sec{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem}
-.formula-box{background:var(--surface2);border-radius:var(--r);padding:.9rem 1.1rem;font-family:'DM Mono',monospace;font-size:13px;line-height:2.1;margin-bottom:.6rem}
-.fg{color:var(--flux);font-weight:500}
-.fa{color:var(--amp);font-weight:500}
-.fs{color:var(--sil);font-weight:500}
-.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;margin-bottom:.6rem}
-.bi{background:var(--info-bg);color:var(--info-txt)}
-.bw{background:var(--warn-bg);color:var(--warn-txt)}
-.bs{background:var(--succ-bg);color:var(--succ-txt)}
-.sub-hint{font-size:11px;color:var(--text3);margin-bottom:.9rem}
-
-/* 着色剤グリッド — mol + g表示 */
-.colorant-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:1rem}
-.colorant-item{background:var(--surface2);border-radius:var(--r);padding:.75rem .9rem}
-.colorant-label{font-size:11px;color:var(--text2);margin-bottom:3px}
-.colorant-formula{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace}
-.colorant-vals{display:flex;align-items:baseline;gap:.6rem;margin:.1rem 0 .2rem}
-.colorant-mol{font-size:17px;font-weight:700;color:var(--text);font-family:'DM Mono',monospace}
-.colorant-g{font-size:13px;color:var(--text2);font-family:'DM Mono',monospace;background:var(--surface);border:0.5px solid var(--border);border-radius:6px;padding:1px 7px}
-.colorant-note{font-size:11px;color:var(--text3)}
-
-.pal-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.pal-sw{width:36px;height:36px;border-radius:var(--r);flex-shrink:0;border:0.5px solid rgba(0,0,0,0.1)}
-.pal-info{flex:1}
-.pal-name{font-size:13px;font-weight:500;color:var(--text)}
-.pal-note{font-size:11px;color:var(--text2);margin-top:1px}
-.pal-chips{display:flex;gap:4px;margin-top:5px}
-.chip{width:16px;height:16px;border-radius:3px;border:0.5px solid rgba(0,0,0,0.08)}
-.pal-empty{font-size:12px;color:var(--text3);text-align:center;padding:.75rem 0}
-.pal-disc{font-size:11px;color:var(--text3);margin-top:.75rem;padding-top:.6rem;border-top:0.5px solid var(--border);line-height:1.6}
-
-/* ===== ゼーゲル式計算機 ===== */
-.subnav{display:flex;gap:2px;margin-bottom:1.25rem;border-bottom:0.5px solid var(--border);padding-bottom:0}
-.subnav-btn{font-family:inherit;font-size:13px;padding:6px 14px;border:none;background:none;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
-.subnav-btn.on{color:var(--text);border-bottom-color:var(--text);font-weight:500}
-.subpage{display:none}.subpage.on{display:block}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
-.stat{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:.75rem .9rem;text-align:center}
-.stat-l{font-size:11px;color:var(--text2);margin-bottom:2px}
-.stat-v{font-size:20px;font-weight:700;color:var(--text)}
-
-/* mol/g トグル */
-.mode-toggle{display:flex;gap:0;margin-bottom:.75rem;background:var(--surface2);border-radius:8px;padding:3px;width:fit-content}
-.mode-btn{font-family:inherit;font-size:12px;padding:5px 16px;border:none;background:none;cursor:pointer;border-radius:6px;color:var(--text2);transition:all .15s;font-weight:500}
-.mode-btn.on{background:var(--surface);color:var(--text);border:0.5px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.08)}
-
-/* 入力行 — mol + g 並列 */
-.row{display:flex;align-items:center;gap:5px;margin-bottom:5px}
-.lbl{font-size:12px;color:var(--text2);width:115px;flex-shrink:0;line-height:1.35}
-.lbl-sub{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace}
-input[type=number]{font-size:12px;font-family:'DM Mono',monospace;background:var(--surface2);border:0.5px solid var(--border2);border-radius:6px;padding:4px 6px;color:var(--text);outline:none;transition:border-color .15s}
-input[type=number]:focus{border-color:var(--accent)}
-input[type=number].w-mol{width:58px}
-input[type=number].w-g{width:62px;color:var(--text2)}
-input[type=number].derived{color:var(--text3);border-style:dashed}
-.unit{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;flex-shrink:0}
-.sep{font-size:10px;color:var(--border2);flex-shrink:0}
-select{font-family:inherit;font-size:13px;background:var(--surface2);border:0.5px solid var(--border2);border-radius:6px;padding:5px 10px;color:var(--text);outline:none;cursor:pointer}
-.formula-box2{background:var(--surface2);border-radius:var(--r);padding:.75rem 1rem;font-family:'DM Mono',monospace;font-size:13px;line-height:2;margin-bottom:.6rem;min-height:3rem}
-.bar-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-.bar-lbl{font-size:11px;color:var(--text2);width:52px;text-align:right;flex-shrink:0}
-.bar-track{flex:1;height:10px;background:var(--surface2);border-radius:3px;overflow:hidden}
-.bar-fill{height:100%;border-radius:3px;transition:width .25s}
-.bar-val{font-size:11px;color:var(--text3);width:34px;font-family:'DM Mono',monospace}
-.tbl{width:100%;font-size:12px;border-collapse:collapse}
-.tbl th{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:5px 7px;text-align:right;border-bottom:0.5px solid var(--border2)}
-.tbl th:first-child{text-align:left}
-.tbl td{padding:5px 7px;text-align:right;color:var(--text);border-bottom:0.5px solid var(--border);font-family:'DM Mono',monospace;font-size:12px}
-.tbl td:first-child{text-align:left;color:var(--text2);font-family:'Noto Sans JP',sans-serif}
-.tbl tr:last-child td{font-weight:700;border-bottom:none}
-.tbl-wrap{overflow-x:auto}
-.pal-row2{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.pal-sw2{width:34px;height:34px;border-radius:var(--r);flex-shrink:0;border:0.5px solid rgba(0,0,0,0.1)}
-.pal-name2{font-size:12px;color:var(--text);font-weight:500}
-.pal-note2{font-size:11px;color:var(--text2);margin-top:1px}
-.pal-chips2{display:flex;gap:3px;margin-top:4px}
-.chip2{width:14px;height:14px;border-radius:3px;border:0.5px solid rgba(0,0,0,0.08)}
-.pal-empty2{font-size:12px;color:var(--text3);text-align:center;padding:.75rem 0}
-.pal-disc2{font-size:10px;color:var(--text3);margin-top:.6rem;padding-top:.5rem;border-top:0.5px solid var(--border);line-height:1.6}
-.total-row{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;padding-top:.75rem;border-top:0.5px solid var(--border)}
-.db-controls{display:flex;gap:8px;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
-.db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem}
-.db-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:.85rem 1rem;cursor:pointer;transition:border-color .15s,background .15s}
-.db-card:hover{border-color:var(--accent);background:var(--surface2)}
-.db-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
-.db-sub{font-size:11px;color:var(--text2);margin-bottom:6px}
-.db-formula{font-size:10px;font-family:'DM Mono',monospace;color:var(--text3);margin-top:5px;line-height:1.7}
-.db-tag{font-size:10px;padding:1px 7px;border-radius:20px;display:inline-block;font-weight:500}
-.footer{margin-top:2.5rem;border-top:0.5px solid var(--border2);padding-top:1.25rem}
-.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 2rem}
-@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
-.footer-block{font-size:11px;color:var(--text3);line-height:1.75}
-.footer-block-title{font-size:11px;font-weight:700;color:var(--text2);margin-bottom:4px}
-.footer-block ul{list-style:none}
-.footer-block li{padding-left:.9rem;position:relative}
-.footer-block li::before{content:'·';position:absolute;left:0;color:var(--text3)}
-.footer-note{font-size:11px;color:var(--text3);margin-top:1rem;padding-top:.75rem;border-top:0.5px solid var(--border);line-height:1.75}
-
-/* ===== 紹介・SEO用ブロック／ポートフォリオへの導線 ===== */
-.back-link{margin-left:auto;font-size:12px;color:var(--text2);text-decoration:none;white-space:nowrap}
-.back-link:hover{color:var(--accent)}
-.intro{max-width:1100px;margin:0 auto;padding:1.5rem 1.5rem 0}
-.intro h1{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:.4rem}
-.intro p{font-size:13px;color:var(--text2);line-height:1.8}
-.guide{max-width:1100px;margin:0 auto;padding:0 1.5rem 2rem}
-.guide h2{font-size:15px;font-weight:700;margin:1.5rem 0 .5rem}
-.guide h3{font-size:13px;font-weight:700;margin:1rem 0 .3rem}
-.guide p,.guide li{font-size:12.5px;color:var(--text2);line-height:1.85}
-.guide ul{padding-left:1.2rem}
-.maker{margin-top:1.5rem;padding:1rem 1.25rem;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);font-size:12.5px;color:var(--text2);line-height:1.8}
-.maker a{color:var(--accent)}
-.badge.br{background:#fde8e6;color:#9b2c1e}
-@media(max-width:600px){header{padding:0 1rem;gap:.75rem}.htab{padding:6px 10px;font-size:12px}.back-link{display:none}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
-<header>
-  <div class="logo">Seger<span>Calc</span></div>
-  <div class="htabs">
-    <button class="htab on" onclick="mainTab('color')">色から逆算</button>
-    <button class="htab" onclick="mainTab('calc')">ゼーゲル式計算機</button>
-  </div>
-  <a class="back-link" href="../">陶芸家 甚松一真 →</a>
+<!-- ===== ヘッダー ===== -->
+<header class="site-header">
+  <a href="#top" class="logo" aria-label="甚松一真 トップへ">
+    <img class="logo-brush" src="images/name-brush.webp" alt="甚松一真" width="96" height="32">
+    <span class="logo-en">JINMATSU KAZUMA</span>
+  </a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav">MENU</button>
+  <nav id="nav" class="nav">
+    <a href="#noren"><span class="mono">−10m</span>系譜</a>
+    <a href="#turn"><span class="mono">−30m</span>転身</a>
+    <a href="#philosophy"><span class="mono">−60m</span>理と火</a>
+    <a href="#works"><span class="mono">−120m</span>作品</a>
+    <a href="glaze-simulator/"><span class="mono">TOOL</span>釉薬ツール</a>
+    <a href="#contact"><span class="mono">↑</span>連絡</a>
+  </nav>
 </header>
 
-<section class="intro">
-  <h1>釉薬の色シミュレーション＆ゼーゲル式計算ツール</h1>
-  <p>作りたい釉薬の色をスライダーで選ぶと、必要な着色剤（酸化鉄・酸化コバルト・酸化銅・酸化マンガン・酸化クロム）の量を逆算し、ゼーゲル式で表示します。重量%からの換算、長石・石灰石・珪石・カオリンなどの原料配合、青磁釉・天目釉・乳白釉・マット釉の釉薬データベース、結晶釉の焼成スケジュールの目安まで、ブラウザだけで無料で使えます。</p>
+<!-- ===== 深度計（PCのみ） ===== -->
+<div class="depth-meter" aria-hidden="true">
+  <span class="depth-label mono">DEPTH</span>
+  <span class="depth-line"><span class="depth-fill"></span></span>
+  <span class="depth-value mono">±0m</span>
+</div>
+
+<main>
+
+<!-- ===== ±0m 地表 ===== -->
+<section id="top" class="hero" data-depth="±0m">
+  <!-- 背景動画：瀬戸の鉱山跡 -->
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="images/mine-poster.webp" aria-hidden="true">
+    <source src="images/mine.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow mono">potter ／ Born in 1981, Seto.</p>
+    <h1 class="hero-name"><img src="images/name-brush.webp" alt="甚松一真" width="1600" height="525"></h1>
+    <p class="hero-read mono">甚松一真 ／ JINMATSU KAZUMA</p>
+    <p class="hero-copy">人生を<ruby>凝結<rt>むす</rt></ruby>ぶ唯一の一点</p>
+  </div>
+  <p class="scroll-cue mono">SCROLL ― 掘り進める</p>
 </section>
 
-<!-- ===== 色から逆算 ===== -->
-<div id="pg-color" class="page on">
-<main>
-  <div class="color-layout">
-    <div>
-      <div class="preview-card">
-        <div class="preview-top">
-          <div class="big-swatch" id="big-swatch"></div>
-          <div>
-            <div class="preview-name" id="color-name">青緑・青磁系</div>
-            <div class="preview-hsl" id="hsl-text">H180 S40 L55</div>
-          </div>
-        </div>
-        <div class="strip" id="strip"></div>
-      </div>
-      <div class="slider-card">
-
-        <!-- 粘土の色 -->
-        <div class="sl-sec">粘土の色を選ぶ</div>
-        <div class="sl-row" style="align-items:center;gap:12px">
-          <span class="sl-label-wrap"><span class="sl-name">粘土</span><span class="sl-sub">clay</span></span>
-          <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:var(--text2)"><input type="radio" name="clay-color" id="clay-white" value="white" checked onchange="updateColor()">白土</label>
-          <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:var(--text2)"><input type="radio" name="clay-color" id="clay-red" value="red" onchange="updateColor()">赤土</label>
-          <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:var(--text2)"><input type="radio" name="clay-color" id="clay-black" value="black" onchange="updateColor()">黒土</label>
-        </div>
-
-        <div class="divider"></div>
-
-        <!-- 釉薬の色 -->
-        <div class="sl-sec">釉薬の色を選ぶ</div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">色相</span><span class="sl-sub">hue</span></span>
-          <input type="range" id="sl-hue" min="0" max="360" value="180" step="1" oninput="updateColor()">
-          <span class="sl-val" id="out-hue">180</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">彩度</span><span class="sl-sub">saturation</span></span>
-          <input type="range" id="sl-sat" min="0" max="100" value="40" step="1" oninput="updateColor()">
-          <span class="sl-val" id="out-sat">40%</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">明度</span><span class="sl-sub">lightness</span></span>
-          <input type="range" id="sl-lit" min="10" max="90" value="55" step="1" oninput="updateColor()">
-          <span class="sl-val" id="out-lit">55%</span>
-        </div>
-
-        <div class="divider"></div>
-
-        <!-- 質感 -->
-        <div class="sl-sec">質感を選ぶ</div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">艶あり↔なし</span><span class="sl-sub">Al₂O₃ 量</span></span>
-          <input type="range" id="sl-matt" min="0" max="100" value="30" step="1" oninput="updateColor()">
-          <span class="sl-val" id="out-matt">30%</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">乳濁強度</span><span class="sl-sub">ZrO₂ 量</span></span>
-          <input type="range" id="sl-opac" min="0" max="100" value="0" step="1" oninput="updateColor()">
-          <span class="sl-val" id="out-opac">0%</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">焼成温度</span><span class="sl-sub">SiO₂ 量</span></span>
-          <input type="range" id="sl-temp" min="0" max="100" value="60" step="1" oninput="updateColor()">
-          <span class="sl-val" id="out-temp">60%</span>
-          <span class="sl-sub2" id="out-temp-c">1192℃</span>
-        </div>
-        <div class="sl-hint">低 = 〜1000℃ &nbsp;／&nbsp; 高 = 1320℃〜</div>
-
-        <div class="divider"></div>
-
-        <!-- 焼成雰囲気 -->
-        <div class="sl-sec">焼成雰囲気（予測）</div>
-        <div style="display:flex;gap:0;background:var(--surface2);border-radius:8px;padding:3px;width:fit-content">
-          <button class="mode-btn on" id="btn-oxid" onclick="setAtmos('oxid')">酸化焼成</button>
-          <button class="mode-btn" id="btn-redu" onclick="setAtmos('redu')">還元焼成</button>
-        </div>
-        <div class="sl-hint" id="atmos-hint" style="margin-top:.5rem">酸化：通常の発色</div>
-
-      </div>
+<!-- ===== −1m 宣言（和紙の層） ===== -->
+<section id="manifesto" class="manifesto" data-depth="−1m">
+  <div class="manifesto-body">
+    <div class="manifesto-text reveal">
+      <p class="strong">土の声に聴き、星の記憶を<ruby>凝結<rt>むす</rt></ruby>ぶ。</p>
+      <p class="gap"></p>
+      <p>山甚の血脈と地質視点を持ち、</p>
+      <p>美を追い求める歩む道は激動という名の「地層」。</p>
+      <p class="gap"></p>
+      <p>私にとって</p>
+      <p>陶芸とは、人生を焔で「結晶構造」へと昇華させる儀式。</p>
+      <p class="gap"></p>
+      <p>作品とは、五感で得た万象の記銘と、</p>
+      <p>魂の持つ『個』本来の歪さが交差する一点を必然の輪郭とし、</p>
+      <p>すべてを余さず映し定着させる。</p>
+      <p class="gap"></p>
+      <p>これを作品とし、</p>
+      <p>人生という物語を永遠に肯定し続ける結晶となる。</p>
     </div>
-    <div>
-      <div class="formula-card">
-        <div class="card-sec">推定ゼーゲル式</div>
-        <div id="c-temp-badge" style="margin-bottom:.6rem"></div>
-        <div class="formula-box" id="c-formula-out">—</div>
-        <div class="sub-hint">フラックスは標準的な石灰-カリ系を想定</div>
-        <div class="card-sec">着色剤の推定量</div>
-        <div class="colorant-grid" id="c-result-grid"></div>
-        <div class="card-sec">参考カラーパレット</div>
-        <div id="c-pal-out"><div class="pal-empty">着色剤を入力すると参考色が表示されます</div></div>
-        <div class="pal-disc">発色は素地・温度・還元/酸化雰囲気により大きく変わります。スライダーの値はあくまで推定の出発点です。</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 結晶釉シミュレーター：フルワイド・常時表示 -->
-  <div class="card" style="margin-top:1rem">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
-      <span class="sec" style="margin-bottom:0">結晶釉シミュレーター</span>
-      <span style="font-size:10px;padding:1px 8px;border-radius:20px;background:var(--surface2);color:var(--text3)">オプション</span>
-    </div>
-    <div style="font-size:11px;color:var(--text3);margin-bottom:.75rem;line-height:1.6">
-      上の色が地色・結晶色に自動反映されます。ZnO・TiO₂・サイズで焼成条件を確認できます。
-    </div>
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.25rem;align-items:start">
-
-      <!-- 左：スライダー＋スケジュール -->
-      <div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">ZnO量</span><span class="sl-sub">結晶核 mol</span></span>
-          <input type="range" id="cry-zno" min="0" max="100" value="60" step="1" oninput="drawCrystalPreview()">
-          <span class="sl-val" id="v-cry-zno">0.60</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">TiO₂量</span><span class="sl-sub">析出促進 mol</span></span>
-          <input type="range" id="cry-tio2" min="0" max="60" value="10" step="1" oninput="drawCrystalPreview()">
-          <span class="sl-val" id="v-cry-tio2">0.10</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">結晶サイズ</span></span>
-          <input type="range" id="cry-size" min="5" max="60" value="22" step="1" oninput="drawCrystalPreview()">
-          <span class="sl-val" id="v-cry-size">22</span>
-        </div>
-        <div class="sl-row">
-          <span class="sl-label-wrap"><span class="sl-name">密度</span></span>
-          <input type="range" id="cry-density" min="1" max="30" value="12" step="1" oninput="drawCrystalPreview()">
-          <span class="sl-val" id="v-cry-density">12</span>
-        </div>
-
-        <div class="divider"></div>
-        <div class="sec">推奨焼成スケジュール（目安）</div>
-        <div id="cry-schedule"></div>
-        <div style="font-size:10px;color:var(--text3);margin-top:.4rem;line-height:1.5">ZnO量・釉薬厚みにより調整が必要です。あくまで出発点として参考にしてください。</div>
-      </div>
-
-      <!-- 右：キャンバス＋条件評価 -->
-      <div>
-        <canvas id="cry-canvas" width="500" height="320" style="width:100%;border-radius:var(--r);border:0.5px solid var(--border);display:block"></canvas>
-        <div style="margin-top:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
-          <div id="cry-condition"></div>
-          <span id="cry-color-info" style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace"></span>
-        </div>
-        <div class="divider"></div>
-        <div class="sec">結晶化条件の評価</div>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:.6rem" id="cry-param-grid"></div>
-        <div id="cry-advice"></div>
-      </div>
-
-    </div>
-  </div>
-  <div class="footer">
-    <div class="footer-grid">
-      <div class="footer-block">
-        <div class="footer-block-title">このツールについて</div>
-        <ul>
-          <li>色相・彩度・明度のスライダーで目標の発色を指定し、必要な着色剤のmol数を推定します</li>
-          <li>艶・乳濁・焼成温度のスライダーでアルミナ・ジルコニア・珪酸の量を調整できます</li>
-          <li>出力されるゼーゲル式はあくまで出発点です。実際の試験焼成で確認してください</li>
-        </ul>
-      </div>
-      <div class="footer-block">
-        <div class="footer-block-title">表示色が目安にとどまる理由</div>
-        <ul>
-          <li>釉薬の発色は焼成温度・雰囲気（酸化/還元）・素地・釉厚みで大きく変わる</li>
-          <li>複数の着色剤が共存する場合、色の相互作用は単純な足し算にならない</li>
-          <li>天目釉・青磁釉など一部の釉薬は特に条件依存が強い</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-note">還元焼成の場合は発色が大きく異なります（例：酸化銅は還元炎で赤〜銅色に変わる）。推定値を参考にしつつ、必ず試験焼成で発色を確認してください。</div>
-  </div>
-</main>
-</div>
-
-<!-- ===== ゼーゲル式計算機 ===== -->
-<div id="pg-calc" class="page">
-<main>
-  <div class="subnav">
-    <button class="subnav-btn on" onclick="subNav('mol')">mol入力</button>
-    <button class="subnav-btn" onclick="subNav('wt')">重量%換算</button>
-    <button class="subnav-btn" onclick="subNav('mat')">原料配合</button>
-    <button class="subnav-btn" onclick="subNav('db')">釉薬DB</button>
-  </div>
-
-  <!-- mol入力 -->
-  <div id="sp-mol" class="subpage on">
-    <div class="stat-row">
-      <div class="stat"><div class="stat-l">RO + R₂O（塩基）</div><div class="stat-v" id="s-ro">1.00</div></div>
-      <div class="stat"><div class="stat-l">R₂O₃（中間）</div><div class="stat-v" id="s-amp">0.00</div></div>
-      <div class="stat"><div class="stat-l">RO₂（酸性）</div><div class="stat-v" id="s-sil">0.00</div></div>
-    </div>
-    <div class="two-col">
-      <div class="card">
-        <div class="sec">酸化物入力</div>
-        <div class="mode-toggle">
-          <button class="mode-btn on" id="btn-mol" onclick="setMode('mol')">mol 入力（正規化）</button>
-          <button class="mode-btn" id="btn-g" onclick="setMode('g')">g 入力（実量）</button>
-        </div>
-        <div class="hint" id="mode-hint" style="margin-bottom:.5rem">molを入力 → gは自動計算</div>
-        <div class="ghdr">フラックス RO / R₂O</div>
-        <div class="row"><span class="lbl">カリ長石<br><span class="lbl-sub">K₂O</span></span><input type="number" class="w-mol" id="K2O" value="0.30" min="0" step="0.01" oninput="fromMol('K2O')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-K2O" value="" min="0" step="0.1" oninput="fromG('K2O')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">ソーダ<br><span class="lbl-sub">Na₂O</span></span><input type="number" class="w-mol" id="Na2O" value="0.10" min="0" step="0.01" oninput="fromMol('Na2O')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-Na2O" value="" min="0" step="0.1" oninput="fromG('Na2O')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">リチア<br><span class="lbl-sub">Li₂O</span></span><input type="number" class="w-mol" id="Li2O" value="0.00" min="0" step="0.01" oninput="fromMol('Li2O')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-Li2O" value="" min="0" step="0.1" oninput="fromG('Li2O')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">石灰<br><span class="lbl-sub">CaO</span></span><input type="number" class="w-mol" id="CaO" value="0.40" min="0" step="0.01" oninput="fromMol('CaO')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-CaO" value="" min="0" step="0.1" oninput="fromG('CaO')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">マグネシア<br><span class="lbl-sub">MgO</span></span><input type="number" class="w-mol" id="MgO" value="0.10" min="0" step="0.01" oninput="fromMol('MgO')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-MgO" value="" min="0" step="0.1" oninput="fromG('MgO')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">バリウム<br><span class="lbl-sub">BaO</span></span><input type="number" class="w-mol" id="BaO" value="0.10" min="0" step="0.01" oninput="fromMol('BaO')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-BaO" value="" min="0" step="0.1" oninput="fromG('BaO')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">亜鉛<br><span class="lbl-sub">ZnO</span></span><input type="number" class="w-mol" id="ZnO" value="0.00" min="0" step="0.01" oninput="fromMol('ZnO')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-ZnO" value="" min="0" step="0.1" oninput="fromG('ZnO')"><span class="unit">g</span></div>
-        <div class="ghdr">着色剤</div>
-        <div class="row"><span class="lbl">酸化鉄<br><span class="lbl-sub">Fe₂O₃</span></span><input type="number" class="w-mol" id="Fe2O3" value="0.00" min="0" step="0.01" oninput="fromMol('Fe2O3')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-Fe2O3" value="" min="0" step="0.1" oninput="fromG('Fe2O3')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">酸化コバルト<br><span class="lbl-sub">CoO</span></span><input type="number" class="w-mol" id="CoO" value="0.00" min="0" step="0.01" oninput="fromMol('CoO')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-CoO" value="" min="0" step="0.1" oninput="fromG('CoO')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">酸化銅<br><span class="lbl-sub">CuO</span></span><input type="number" class="w-mol" id="CuO" value="0.00" min="0" step="0.01" oninput="fromMol('CuO')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-CuO" value="" min="0" step="0.1" oninput="fromG('CuO')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">酸化マンガン<br><span class="lbl-sub">MnO₂</span></span><input type="number" class="w-mol" id="MnO2" value="0.00" min="0" step="0.01" oninput="fromMol('MnO2')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-MnO2" value="" min="0" step="0.1" oninput="fromG('MnO2')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">酸化クロム<br><span class="lbl-sub">Cr₂O₃</span></span><input type="number" class="w-mol" id="Cr2O3" value="0.00" min="0" step="0.01" oninput="fromMol('Cr2O3')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-Cr2O3" value="" min="0" step="0.1" oninput="fromG('Cr2O3')"><span class="unit">g</span></div>
-        <div class="ghdr">中間 R₂O₃ / 酸性 RO₂</div>
-        <div class="row"><span class="lbl">アルミナ<br><span class="lbl-sub">Al₂O₃</span></span><input type="number" class="w-mol" id="Al2O3" value="0.40" min="0" step="0.01" oninput="fromMol('Al2O3')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-Al2O3" value="" min="0" step="0.1" oninput="fromG('Al2O3')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">ホウ酸<br><span class="lbl-sub">B₂O₃</span></span><input type="number" class="w-mol" id="B2O3" value="0.10" min="0" step="0.01" oninput="fromMol('B2O3')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-B2O3" value="" min="0" step="0.1" oninput="fromG('B2O3')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">珪酸<br><span class="lbl-sub">SiO₂</span></span><input type="number" class="w-mol" id="SiO2" value="3.00" min="0" step="0.01" oninput="fromMol('SiO2')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-SiO2" value="" min="0" step="0.1" oninput="fromG('SiO2')"><span class="unit">g</span></div>
-        <div class="row"><span class="lbl">ジルコニア<br><span class="lbl-sub">ZrO₂</span></span><input type="number" class="w-mol" id="ZrO2" value="0.00" min="0" step="0.01" oninput="fromMol('ZrO2')"><span class="unit">mol</span><input type="number" class="w-g derived" id="g-ZrO2" value="" min="0" step="0.1" oninput="fromG('ZrO2')"><span class="unit">g</span></div>
-        <div class="total-row"><span class="hint">合計重量</span><span style="font-size:13px;font-weight:700;font-family:'DM Mono',monospace" id="total-g-disp">—</span></div>
-      </div>
-      <div>
-        <div class="card">
-          <div class="sec">ゼーゲル式</div>
-          <div class="formula-box2" id="formula-out">—</div>
-          <div id="temp-badge"></div>
-          <div class="hint" id="si-al-hint"></div>
-        </div>
-        <div class="card">
-          <div class="sec">酸化焼成 参考カラーパレット</div>
-          <div id="palette-out"><div class="pal-empty2">着色剤を入力すると参考色が表示されます</div></div>
-          <div class="pal-disc2">表示色はあくまで傾向の目安です。実際の発色は焼成条件により大きく異なります。</div>
-        </div>
-        <div class="card">
-          <div class="sec">mol比グラフ</div>
-          <div id="bar-chart"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 重量%換算 -->
-  <div id="sp-wt" class="subpage">
-    <div class="two-col">
-      <div class="card">
-        <div class="sec">酸化物 重量%入力</div>
-        <p class="hint" style="margin-bottom:.75rem">重量%を入力するとゼーゲル式に変換します</p>
-        <div class="ghdr">フラックス</div>
-        <div class="row"><span class="lbl">カリ長石 <span class="lbl-sub">K₂O</span></span><input type="number" class="w-mol" id="wK2O" value="5.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">ソーダ <span class="lbl-sub">Na₂O</span></span><input type="number" class="w-mol" id="wNa2O" value="3.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">リチア <span class="lbl-sub">Li₂O</span></span><input type="number" class="w-mol" id="wLi2O" value="0.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">石灰 <span class="lbl-sub">CaO</span></span><input type="number" class="w-mol" id="wCaO" value="15.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">マグネシア <span class="lbl-sub">MgO</span></span><input type="number" class="w-mol" id="wMgO" value="2.5" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">バリウム <span class="lbl-sub">BaO</span></span><input type="number" class="w-mol" id="wBaO" value="0.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">亜鉛 <span class="lbl-sub">ZnO</span></span><input type="number" class="w-mol" id="wZnO" value="0.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="ghdr">中間 R₂O₃</div>
-        <div class="row"><span class="lbl">アルミナ <span class="lbl-sub">Al₂O₃</span></span><input type="number" class="w-mol" id="wAl2O3" value="15.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">ホウ酸 <span class="lbl-sub">B₂O₃</span></span><input type="number" class="w-mol" id="wB2O3" value="5.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">酸化鉄 <span class="lbl-sub">Fe₂O₃</span></span><input type="number" class="w-mol" id="wFe2O3" value="0.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="ghdr">酸性 RO₂</div>
-        <div class="row"><span class="lbl">珪酸 <span class="lbl-sub">SiO₂</span></span><input type="number" class="w-mol" id="wSiO2" value="54.5" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="row"><span class="lbl">ジルコニア <span class="lbl-sub">ZrO₂</span></span><input type="number" class="w-mol" id="wZrO2" value="0.0" min="0" step="0.1" oninput="recalcWt()"><span class="unit">%</span></div>
-        <div class="total-row"><span class="hint">合計</span><span style="font-size:13px;font-weight:700;font-family:'DM Mono',monospace" id="wt-total">100.0 %</span></div>
-      </div>
-      <div>
-        <div class="card"><div class="sec">変換後ゼーゲル式</div><div class="formula-box2" id="wt-formula-out">—</div><div id="wt-temp-badge"></div></div>
-        <div class="card"><div class="sec">mol比換算表</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>酸化物</th><th>重量%</th><th>分子量</th><th>mol</th><th>正規化</th></tr></thead><tbody id="wt-tbody"></tbody></table></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 原料配合 -->
-  <div id="sp-mat" class="subpage">
-    <div class="two-col">
-      <div class="card">
-        <div class="sec">目標ゼーゲル式（mol比）</div>
-        <p class="hint" style="margin-bottom:.75rem">mol入力タブの値を自動で反映します</p>
-        <div class="ghdr">フラックス</div>
-        <div class="row"><span class="lbl">カリ長石 <span class="lbl-sub">K₂O</span></span><input type="number" class="w-mol" id="tK2O" value="0.30" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">ソーダ <span class="lbl-sub">Na₂O</span></span><input type="number" class="w-mol" id="tNa2O" value="0.10" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">リチア <span class="lbl-sub">Li₂O</span></span><input type="number" class="w-mol" id="tLi2O" value="0.00" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">石灰 <span class="lbl-sub">CaO</span></span><input type="number" class="w-mol" id="tCaO" value="0.40" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">マグネシア <span class="lbl-sub">MgO</span></span><input type="number" class="w-mol" id="tMgO" value="0.10" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">バリウム <span class="lbl-sub">BaO</span></span><input type="number" class="w-mol" id="tBaO" value="0.10" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">亜鉛 <span class="lbl-sub">ZnO</span></span><input type="number" class="w-mol" id="tZnO" value="0.00" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="ghdr">中間 / 酸性</div>
-        <div class="row"><span class="lbl">アルミナ <span class="lbl-sub">Al₂O₃</span></span><input type="number" class="w-mol" id="tAl2O3" value="0.40" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">ホウ酸 <span class="lbl-sub">B₂O₃</span></span><input type="number" class="w-mol" id="tB2O3" value="0.10" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div class="row"><span class="lbl">珪酸 <span class="lbl-sub">SiO₂</span></span><input type="number" class="w-mol" id="tSiO2" value="3.00" min="0" step="0.01" oninput="recalcMat()"></div>
-        <div style="margin-top:.75rem;padding-top:.75rem;border-top:0.5px solid var(--border)">
-          <div class="sec">仮焼量</div>
-          <div class="row"><span class="lbl">合計重量</span><input type="number" class="w-mol" id="batch-g" value="1000" min="1" step="10" oninput="recalcMat()"><span class="unit">g</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="sec">原料配合表</div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>原料名</th><th>mol</th><th>分子量</th><th>重量(g)</th><th>%</th></tr></thead><tbody id="mat-tbody"></tbody></table></div>
-        <p class="hint" id="mat-hint"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 釉薬DB -->
-  <div id="sp-db" class="subpage">
-    <div class="db-controls">
-      <select id="db-filter" onchange="renderDB()"><option value="">すべて</option><option value="透明">透明釉</option><option value="マット">マット釉</option><option value="乳濁">乳濁釉</option><option value="色">色釉</option><option value="特殊">特殊</option></select>
-      <select id="db-temp" onchange="renderDB()"><option value="">全温度帯</option><option value="低">低火度 〜1100℃</option><option value="中">中火度 1100〜1200℃</option><option value="高">高火度 1200℃〜</option></select>
-      <span style="font-size:12px;color:var(--text3)" id="db-count"></span>
-    </div>
-    <div class="db-grid" id="db-grid"></div>
-  </div>
-
-  <div class="footer">
-    <div class="footer-grid">
-      <div class="footer-block">
-        <div class="footer-block-title">表示色が「目安」にとどまる理由</div>
-        <ul>
-          <li>釉薬の色は焼成温度・雰囲気（酸化/還元）・素地・釉厚みなどで大きく変わる</li>
-          <li>同じゼーゲル式でも窯や焼成サイクルによって全く異なる発色になることがある</li>
-          <li>複数の着色剤が共存する場合、色の相互作用は単純な足し算にならない</li>
-        </ul>
-      </div>
-      <div class="footer-block">
-        <div class="footer-block-title">このツールでできること</div>
-        <ul>
-          <li>着色剤の量をもとに「おおよその色域」を推定表示</li>
-          <li>透明・乳白・黒褐・青灰など発色の方向性をカラーパレットで確認</li>
-          <li>ゼーゲル式の重量%換算・原料配合の計算</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-note">表示されるカラーパレットはあくまで参考色・目安です。実際の試験焼成による確認を必ず行ってください。還元焼成の場合は発色が大きく異なります。</div>
-  </div>
-</main>
-</div>
-
-<section class="guide">
-  <h2>このツールでできること</h2>
-  <ul>
-    <li><strong>釉薬の色から逆算</strong>：色相・彩度・明度で目標の色を決めると、着色剤のmol数とグラム数の目安を表示します。白土・赤土・黒土など素地の色や、酸化焼成・還元焼成の違いも予測に反映します。</li>
-    <li><strong>ゼーゲル式の計算</strong>：酸化物をmolまたはgで入力すると、フラックスを1に正規化したゼーゲル式、Si/Al比、焼成温度帯の目安を表示します。</li>
-    <li><strong>重量%からの換算</strong>：分析値などの重量%をゼーゲル式に変換します。</li>
-    <li><strong>原料配合の計算</strong>：ゼーゲル式から、長石・石灰石・珪石・カオリン・タルクなどの配合量（g・%）を算出します。</li>
-    <li><strong>結晶釉シミュレーター</strong>：ZnO・TiO₂の量と結晶サイズから、結晶の見え方と焼成スケジュール（保持温度・保持時間）の目安を確認できます。</li>
-  </ul>
-
-  <h2>よくある質問</h2>
-  <h3>釉薬の色はこの通りに出ますか？</h3>
-  <p>表示はあくまで目安です。釉薬の発色は、焼成温度、酸化・還元の雰囲気、素地、釉の厚み、窯の癖で大きく変わります。調合の出発点として使い、必ずテストピースで試験焼成をして確かめてください。</p>
-  <h3>青磁や天目の調合の目安は？</h3>
-  <p>一般に、酸化鉄がごく少量なら青磁系の青灰色、量が増えるにつれて黄褐色、飴色、黒褐色の天目系へと変わります。「ゼーゲル式計算機」の釉薬DBから代表的な釉薬を読み込み、配合を調整してみてください。</p>
-  <h3>料金はかかりますか？</h3>
-  <p>無料です。登録も不要で、入力した内容はどこにも送信されません。</p>
-
-  <div class="maker">
-    このツールは、愛知県瀬戸市の陶芸家・<a href="../">甚松一真</a>が、自身の釉薬の実験のために作ったものです。瀬戸の鉱山の血脈を継ぎ、論理と実験で釉薬の偶然を必然へ近づける制作をしています。作品と活動は<a href="../">ポートフォリオ</a>から、ご意見は<a href="mailto:kazuma@jinmatsu.jp">kazuma@jinmatsu.jp</a>までお寄せください。
+    <img class="seal reveal" src="images/seal.webp" alt="甚松一真の印" width="320" height="320" loading="lazy">
   </div>
 </section>
 
-<script>
-const MW={K2O:94.2,Na2O:62.0,Li2O:29.9,CaO:56.1,MgO:40.3,BaO:153.3,ZnO:81.4,Fe2O3:159.7,CoO:74.9,CuO:79.5,MnO2:86.9,Cr2O3:152.0,Al2O3:102.0,B2O3:69.6,SiO2:60.1,ZrO2:123.2};
-const GRP={K2O:'flux',Na2O:'flux',Li2O:'flux',CaO:'flux',MgO:'flux',BaO:'flux',ZnO:'flux',Fe2O3:'color',CoO:'color',CuO:'color',MnO2:'color',Cr2O3:'color',Al2O3:'amp',B2O3:'amp',SiO2:'sil',ZrO2:'sil'};
-const GCOL={flux:'#2d6a4f',amp:'#1a4a7a',sil:'#8b3a1a',color:'#854F0B'};
-const OXIDS=Object.keys(MW);
-const FLUX=['K2O','Na2O','Li2O','CaO','MgO','BaO','ZnO'];
-const AMP=['Al2O3','B2O3'];
-const SIL=['SiO2','ZrO2'];
-const COL=['Fe2O3','CoO','CuO','MnO2','Cr2O3'];
-const JN={K2O:'K₂O',Na2O:'Na₂O',Li2O:'Li₂O',CaO:'CaO',MgO:'MgO',BaO:'BaO',ZnO:'ZnO',Fe2O3:'Fe₂O₃',CoO:'CoO',CuO:'CuO',MnO2:'MnO₂',Cr2O3:'Cr₂O₃',Al2O3:'Al₂O₃',B2O3:'B₂O₃',SiO2:'SiO₂',ZrO2:'ZrO₂'};
+<!-- ===== −10m 系譜 ===== -->
+<!-- 暖簾：スクロールで左右に分かれ、系譜の章へくぐる -->
+<div class="noren-stage" id="noren" data-depth="−10m">
+  <div class="noren-sticky">
+    <div class="noren-behind">
+      <div class="noren-head">
+        <p class="depth-tag mono">−10m ／ STRATUM 01</p>
+        <h2 class="noren-title">系譜<span class="sub">血脈と土地の記憶</span></h2>
+      </div>
+      <div class="two-col noren-content">
+        <div class="col-text">
+          <p class="lead">やきものの街・瀬戸。<br>その土と石を、掘り出す側の一族がいた。</p>
+          <p>かつて「山甚大学鉱山」を営んだ本家筋。粘土、珪石、長石――陶磁器の原料となる土と鉱物そのものを掘り出し、瀬戸の窯業の根幹を支えてきた。</p>
+          <p>社名の「大学」は、その地にかつて東京大学の演習林が営む鉱山があったことの名残である。</p>
+          <p>甚松一真は、その分家の三代目として生まれた。</p>
+          <p>先代・甚松から受け継がれながら、途絶えていた屋号「甚松」。その名を自らに冠し、再び定義し直す。先人が掘り当てた大地の記憶を、現代の造形へと昇華させるために。</p>
+        </div>
+        <figure class="img-frame">
+          <img src="images/roots.webp" alt="瀬戸の珪砂鉱山跡。白い採掘跡と青緑の水たまりが広がる" loading="lazy">
+          <figcaption class="mono">SETO ― 鉱山跡</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="noren" role="img" aria-label="甚松家の家紋を染め抜いた暖簾">
+      <div class="noren-rod"></div>
+      <div class="noren-panel" style="--i:0"><div class="noren-print"></div></div>
+      <div class="noren-panel" style="--i:1"><div class="noren-print"></div></div>
+      <div class="noren-panel" style="--i:2"><div class="noren-print"></div></div>
+      <div class="noren-panel" style="--i:3"><div class="noren-print"></div></div>
+    </div>
+  </div>
+</div>
 
-let inputMode='mol';
-function gv(id){return parseFloat(document.getElementById(id)&&document.getElementById(id).value)||0;}
-function f2(n){return n.toFixed(2);}function f1(n){return n.toFixed(1);}
-function lerp(a,b,t){return a+(b-a)*t;}
+<section id="roots" class="stratum roots" data-depth="−10m">
+  <!-- 年表：年が分かれば data 部分に追記してください -->
+  <ol class="timeline reveal">
+    <li>
+      <span class="tl-time mono">1922</span>
+      <span class="tl-body">東京帝国大学が瀬戸の御料林を取得し、演習林とする。その地にはのちに大学の粘土鉱山が置かれる</span>
+    </li>
+    <li>
+      <span class="tl-time mono">本家</span>
+      <span class="tl-body">大学の鉱山があった地で「山甚大学鉱山」を営み、陶磁器の原料となる土・鉱物を採掘</span>
+    </li>
+    <li>
+      <span class="tl-time mono">先代</span>
+      <span class="tl-body">屋号「甚松」を名乗る。のちに途絶える</span>
+    </li>
+    <li>
+      <span class="tl-time mono">1981</span>
+      <span class="tl-body">愛知県瀬戸市に生まれる。分家の三代目</span>
+    </li>
+    <li class="now">
+      <span class="tl-time mono">現在</span>
+      <span class="tl-body">屋号「甚松」を継ぎ、陶芸家「甚松一真」として制作を始める</span>
+    </li>
+  </ol>
+</section>
 
-/* mol/g モード切替 */
-function setMode(m){
-  inputMode=m;
-  document.getElementById('btn-mol').classList.toggle('on',m==='mol');
-  document.getElementById('btn-g').classList.toggle('on',m==='g');
-  document.getElementById('mode-hint').textContent=m==='mol'?'molを入力 → gは自動計算':'gを入力 → molは自動計算・ゼーゲル式に反映';
-  OXIDS.forEach(k=>{
-    const me=document.getElementById(k),ge=document.getElementById('g-'+k);
-    if(me){me.classList.toggle('derived',m==='g');me.readOnly=(m==='g');}
-    if(ge){ge.classList.toggle('derived',m==='mol');ge.readOnly=(m==='mol');}
-  });
-  recalc();
-}
-function fromMol(k){
-  const mol=gv(k);
-  const ge=document.getElementById('g-'+k);
-  if(ge)ge.value=mol>0?(mol*MW[k]).toFixed(2):'';
-  recalc();
-}
-function fromG(k){
-  const g=gv('g-'+k);
-  const me=document.getElementById(k);
-  if(me)me.value=g>0?(g/MW[k]).toFixed(4):'0.0000';
-  recalc();
-}
+<!-- ===== −30m 転身 ===== -->
+<section id="turn" class="stratum" data-depth="−30m">
+  <div class="stratum-head reveal">
+    <p class="depth-tag mono">−30m ／ STRATUM 02</p>
+    <h2>転身<span class="sub">必然としての、土と火へ</span></h2>
+  </div>
 
-function getMolNorm(vals){
-  const raw={};OXIDS.forEach(k=>raw[k]=vals[k]||0);
-  const fs=FLUX.reduce((s,k)=>s+raw[k],0)||1;
-  const norm={};OXIDS.forEach(k=>norm[k]=raw[k]/fs);return norm;
-}
-function buildFormula(norm){
-  const fi=FLUX.filter(k=>norm[k]>0.001),ci=COL.filter(k=>norm[k]>0.001),ai=AMP.filter(k=>norm[k]>0.001),si=SIL.filter(k=>norm[k]>0.001);
-  const ps=(ids,cls)=>ids.map(k=>`<span class="${cls}">${f2(norm[k])} ${JN[k]}</span>`).join(' + ');
-  let h='';
-  const fp=[...(fi.length?[ps(fi,'fg')]:[]),(ci.length?ps(ci,'fg'):'')].filter(Boolean);
-  if(fp.length)h+=`<div>${fp.join(' + ')}</div>`;
-  if(ai.length)h+=`<div>${ps(ai,'fa')}</div>`;
-  if(si.length)h+=`<div>${ps(si,'fs')}</div>`;
-  return h||'—';
-}
-function tempBadge(norm){
-  const si=norm['SiO2']||0;
-  if(si<1.5)return '<span class="badge bw">低火度 〜1100℃</span>';
-  if(si<2.5)return '<span class="badge bi">中火度 1100〜1200℃</span>';
-  if(si<4.0)return '<span class="badge bs">高火度 1200〜1280℃</span>';
-  return '<span class="badge bs">超高火度 1280℃〜</span>';
-}
-function buildBars(norm){
-  const all=OXIDS.filter(k=>norm[k]>0.001),max=Math.max(...all.map(k=>norm[k]),0.001);
-  return all.map(k=>`<div class="bar-row"><span class="bar-lbl">${JN[k]}</span><span class="bar-track"><span class="bar-fill" style="width:${(norm[k]/max*100).toFixed(1)}%;background:${GCOL[GRP[k]]}"></span></span><span class="bar-val">${f2(norm[k])}</span></div>`).join('');
-}
-function buildPalette(norm){
-  const fe=norm['Fe2O3']||0,co=norm['CoO']||0,cu=norm['CuO']||0,mn=norm['MnO2']||0,cr=norm['Cr2O3']||0;
-  const zr=norm['ZrO2']||0,al=norm['Al2O3']||0,si=norm['SiO2']||0,tot=fe+co+cu+mn+cr;
-  const r=[];
-  if(tot<0.005){
-    if(zr>0.1)r.push({name:'乳白釉',note:'ジルコニア（ZrO₂）による乳濁',chips:['#f5f3ee','#ede9df','#e0dbd0','#d0c9bb'],c:'#e8e4d8'});
-    else if(al>0.5&&si<3)r.push({name:'マット釉',note:'高アルミナ・低珪酸 → 艶消し',chips:['#dedad0','#ccc8bc','#b8b4a8','#a4a094'],c:'#c8c0a8'});
-    else r.push({name:'透明釉',note:'着色剤なし → 素地の色が出る',chips:['#e8e0cc','#d4c9b0','#bfb396','#a89c7e'],c:'#d4c9b0'});
-  }
-  if(fe>0.001&&fe<0.05)r.push({name:'青磁系（微量の酸化鉄）',note:`Fe₂O₃ ${f2(fe)} mol → 青灰〜青緑`,chips:['#aec0b5','#92aaa0','#7a9690','#5e8078'],c:'#8a9a9a'});
-  if(fe>=0.05&&fe<0.15)r.push({name:'鉄黄〜褐色系',note:`Fe₂O₃ ${f2(fe)} mol → 黄褐〜茶褐`,chips:['#c8a870','#b09060','#987850','#806040'],c:'#b09060'});
-  if(fe>=0.15&&fe<0.35)r.push({name:'鉄赤〜飴色系',note:`Fe₂O₃ ${f2(fe)} mol → 赤褐〜飴色`,chips:['#9c6840','#805030','#643820','#482010'],c:'#7a5030'});
-  if(fe>=0.35)r.push({name:'天目系（高酸化鉄）',note:`Fe₂O₃ ${f2(fe)} mol → 黒褐色`,chips:['#7a5840','#5e4030','#3e2820','#241410'],c:'#4a3828'});
-  if(co>0.001&&co<0.03)r.push({name:'瑠璃・薄青系',note:`CoO ${f2(co)} mol → 淡青〜瑠璃`,chips:['#bdd0e8','#9ab8d8','#789fc8','#5688b8'],c:'#9ab8d8'});
-  if(co>=0.03)r.push({name:'濃青〜呉須系',note:`CoO ${f2(co)} mol → 深い青`,chips:['#7898c0','#5878a0','#385880','#183860'],c:'#5070a0'});
-  if(cu>0.001&&cu<0.05)r.push({name:'淡緑〜青緑系',note:`CuO ${f2(cu)} mol → 淡いターコイズ`,chips:['#a8c8b0','#88b098','#689880','#488068'],c:'#88b098'});
-  if(cu>=0.05)r.push({name:'緑〜青緑系',note:`CuO ${f2(cu)} mol → 鮮やかな緑`,chips:['#80b890','#60a070','#408858','#207040'],c:'#60a070'});
-  if(mn>0.001&&mn<0.1)r.push({name:'紫〜ラベンダー系',note:`MnO₂ ${f2(mn)} mol → 淡紫`,chips:['#c0a8c8','#a890b0','#907898','#786080'],c:'#a890b0'});
-  if(mn>=0.1)r.push({name:'茶紫〜暗褐系',note:`MnO₂ ${f2(mn)} mol → 暗い紫褐`,chips:['#806878','#685058','#503840','#382028'],c:'#685058'});
-  if(cr>0.001)r.push({name:'緑〜暗緑系',note:`Cr₂O₃ ${f2(cr)} mol → オリーブ緑`,chips:['#8ca070','#708858','#547040','#385828'],c:'#709060'});
-  if(co>0.001&&cu>0.001)r.push({name:'青緑混合系',note:'CoO＋CuO → ティール',chips:['#7098b0','#508098','#307080','#106068'],c:'#508098'});
-  if(fe>0.001&&co>0.001)r.push({name:'暗青〜黒青系',note:'Fe₂O₃＋CoO → 深い暗青',chips:['#506880','#385060','#203840','#082028'],c:'#385060'});
-  if(!r.length)return '<div class="pal-empty2">着色剤を入力すると参考色が表示されます</div>';
-  return r.map(x=>`<div class="pal-row2"><div class="pal-sw2" style="background:${x.c}"></div><div><div class="pal-name2">${x.name}</div><div class="pal-note2">${x.note}</div><div class="pal-chips2">${x.chips.map(c=>`<div class="chip2" style="background:${c}"></div>`).join('')}</div></div></div>`).join('');
-}
+  <p class="lead wide reveal">陶芸は、趣味でも隠居でもない。<br>これまでの全人生の経験とルーツを統合する、新たな頂への挑戦である。</p>
 
-function recalc(){
-  const vals={};
-  OXIDS.forEach(k=>{
-    const me=document.getElementById(k);
-    if(me)vals[k]=parseFloat(me.value)||0;
-  });
-  const norm=getMolNorm(vals);
-  // g欄の自動計算（molモード時）
-  if(inputMode==='mol'){
-    OXIDS.forEach(k=>{
-      const ge=document.getElementById('g-'+k);
-      if(ge)ge.value=vals[k]>0?(vals[k]*MW[k]).toFixed(2):'';
-    });
-  }
-  const totalG=OXIDS.reduce((s,k)=>s+(vals[k]||0)*MW[k],0);
-  document.getElementById('total-g-disp').textContent=totalG>0?totalG.toFixed(1)+' g':'—';
-  document.getElementById('s-ro').textContent=f2(FLUX.reduce((s,k)=>s+norm[k],0));
-  document.getElementById('s-amp').textContent=f2(AMP.reduce((s,k)=>s+norm[k],0));
-  document.getElementById('s-sil').textContent=f2(SIL.reduce((s,k)=>s+norm[k],0));
-  document.getElementById('formula-out').innerHTML=buildFormula(norm);
-  document.getElementById('temp-badge').innerHTML=tempBadge(norm);
-  document.getElementById('si-al-hint').textContent='Si/Al比: '+((norm['SiO2']||0)/(norm['Al2O3']||0.001)).toFixed(2);
-  document.getElementById('bar-chart').innerHTML=buildBars(norm);
-  document.getElementById('palette-out').innerHTML=buildPalette(norm);
-  syncToMat(vals);
-}
+  <div class="three-col">
+    <article class="step reveal">
+      <p class="step-mark">守</p>
+      <h3>現場から積み上げる</h3>
+      <p>就職氷河期に社会へ出て、現場の叩き上げでキャリアを築く。大手外資系企業でのマネジメントを経験。</p>
+    </article>
+    <article class="step reveal">
+      <p class="step-mark">破</p>
+      <h3>仕組みをつくる</h3>
+      <p>ITシステムの開発と起業、事業売却。年商10億円規模の企業のボードメンバー、複数社の経営顧問として、ゼロから仕組みを立ち上げることを極める。</p>
+    </article>
+    <article class="step reveal">
+      <p class="step-mark">離</p>
+      <h3>原点の土へ</h3>
+      <p>論理と効率で結果を出し続けた先に求めたのは、他者の枠組みの外で、火と土の法則と一対一で向き合う表現だった。観察・仮説・検証の思考を携え、瀬戸の土と鉱物の世界へ。</p>
+    </article>
+  </div>
+</section>
 
-function recalcWt(){
-  const wids=['K2O','Na2O','Li2O','CaO','MgO','BaO','ZnO','Al2O3','B2O3','Fe2O3','SiO2','ZrO2'];
-  const wvals={};wids.forEach(k=>{if(document.getElementById('w'+k))wvals[k]=gv('w'+k);});
-  const total=Object.values(wvals).reduce((s,v)=>s+v,0);
-  document.getElementById('wt-total').textContent=f1(total)+' %';
-  const mols={};Object.keys(wvals).forEach(k=>mols[k]=(wvals[k]||0)/MW[k]);
-  const fsM=FLUX.reduce((s,k)=>s+(mols[k]||0),0)||1;
-  const norm={};Object.keys(mols).forEach(k=>norm[k]=mols[k]/fsM);
-  document.getElementById('wt-formula-out').innerHTML=buildFormula(norm);
-  document.getElementById('wt-temp-badge').innerHTML=tempBadge(norm);
-  const rows=Object.keys(wvals).filter(k=>wvals[k]>0.001).map(k=>`<tr><td>${JN[k]}</td><td>${f1(wvals[k])}</td><td>${MW[k].toFixed(1)}</td><td>${f2(mols[k])}</td><td>${f2(norm[k])}</td></tr>`);
-  rows.push(`<tr><td>合計</td><td>${f1(total)}</td><td>—</td><td>${f2(Object.values(mols).reduce((s,v)=>s+v,0))}</td><td>—</td></tr>`);
-  document.getElementById('wt-tbody').innerHTML=rows.join('');
-}
-const MATERIALS=[
-  {name:'長石（正長石）',provides:{K2O:1,Al2O3:1,SiO2:6},mw:556.7},
-  {name:'長石（曹長石）',provides:{Na2O:1,Al2O3:1,SiO2:6},mw:524.5},
-  {name:'石灰石（CaCO₃）',provides:{CaO:1},mw:100.1},
-  {name:'珪石（SiO₂）',provides:{SiO2:1},mw:60.1},
-  {name:'カオリン',provides:{Al2O3:1,SiO2:2},mw:258.2},
-  {name:'滑石（タルク）',provides:{MgO:3,SiO2:4},mw:379.3},
-  {name:'炭酸バリウム',provides:{BaO:1},mw:197.3},
-  {name:'酸化亜鉛',provides:{ZnO:1},mw:81.4},
-  {name:'ホウ砂',provides:{Na2O:1,B2O3:2},mw:381.4},
-  {name:'酸化鉄（赤）',provides:{Fe2O3:1},mw:159.7},
-  {name:'炭酸マグネシウム',provides:{MgO:1},mw:84.3},
-  {name:'炭酸リチウム',provides:{Li2O:1},mw:73.9},
-];
-function recalcMat(){
-  const target={};['K2O','Na2O','Li2O','CaO','MgO','BaO','ZnO','Al2O3','B2O3','SiO2'].forEach(k=>{if(document.getElementById('t'+k))target[k]=gv('t'+k);});
-  const batchG=gv('batch-g')||1000,remaining={...target},assignments=[];
-  MATERIALS.forEach(mat=>{
-    const keys=Object.keys(mat.provides).filter(k=>remaining[k]>0.0001);
-    if(!keys.length)return;
-    const maxMol=Math.min(...keys.map(k=>(remaining[k]||0)/mat.provides[k]));
-    if(maxMol>0.0001){assignments.push({mat,mol:maxMol});Object.keys(mat.provides).forEach(k=>{if(remaining[k]!==undefined)remaining[k]-=mat.provides[k]*maxMol;});}
-  });
-  const totalMolWt=assignments.reduce((s,a)=>s+a.mol*a.mat.mw,0)||1;
-  let rows='',totalG=0;
-  assignments.forEach(a=>{const g=(a.mol*a.mat.mw/totalMolWt)*batchG;totalG+=g;rows+=`<tr><td>${a.mat.name}</td><td>${f2(a.mol)}</td><td>${a.mat.mw.toFixed(1)}</td><td>${g.toFixed(1)}</td><td>${f1(g/batchG*100)}</td></tr>`;});
-  rows+=`<tr><td>合計</td><td>—</td><td>—</td><td>${totalG.toFixed(1)}</td><td>100.0</td></tr>`;
-  document.getElementById('mat-tbody').innerHTML=rows;
-  const unmet=Object.keys(remaining).filter(k=>remaining[k]>0.01).map(k=>JN[k]+': '+f2(remaining[k]));
-  document.getElementById('mat-hint').textContent=unmet.length?'未割当: '+unmet.join(', '):'';
-}
-function syncToMat(vals){
-  ['K2O','Na2O','Li2O','CaO','MgO','BaO','ZnO','Al2O3','B2O3','SiO2'].forEach(k=>{const el=document.getElementById('t'+k);if(el&&vals[k]!==undefined)el.value=vals[k]||0;});
-  recalcMat();
-}
-const DB=[
-  {name:'透明釉（高火度）',type:'透明',temp:'高',desc:'磁器向け定番透明釉',seger:{K2O:0.3,CaO:0.5,MgO:0.2,Al2O3:0.4,SiO2:3.5}},
-  {name:'石灰マット釉',type:'マット',temp:'高',desc:'石灰分多めのマット質感',seger:{K2O:0.2,CaO:0.6,MgO:0.2,Al2O3:0.5,SiO2:2.5}},
-  {name:'乳白釉（ジルコン）',type:'乳濁',temp:'高',desc:'ジルコンによる乳白色',seger:{K2O:0.3,CaO:0.4,MgO:0.3,Al2O3:0.4,SiO2:3.0,ZrO2:0.2}},
-  {name:'天目釉',type:'色',temp:'高',desc:'鉄分多い黒褐色釉',seger:{K2O:0.2,CaO:0.6,MgO:0.2,Al2O3:0.35,Fe2O3:0.1,SiO2:3.0}},
-  {name:'青磁釉',type:'色',temp:'高',desc:'微量鉄による青灰色',seger:{K2O:0.2,CaO:0.6,MgO:0.2,Al2O3:0.4,Fe2O3:0.02,SiO2:3.2}},
-  {name:'ボーンチャイナ釉',type:'透明',temp:'中',desc:'骨灰入り白磁向け',seger:{K2O:0.25,CaO:0.5,MgO:0.25,Al2O3:0.35,SiO2:2.8}},
-  {name:'ラスター釉（低火度）',type:'特殊',temp:'低',desc:'金属光沢・還元焼成',seger:{Na2O:0.3,K2O:0.2,CaO:0.3,BaO:0.2,Al2O3:0.2,B2O3:0.3,SiO2:1.8}},
-  {name:'バリウムマット釉',type:'マット',temp:'高',desc:'バリウムによる絹目',seger:{K2O:0.2,CaO:0.3,BaO:0.3,MgO:0.2,Al2O3:0.5,SiO2:2.8}},
-  {name:'灰釉（木灰）',type:'特殊',temp:'高',desc:'伝統的な木灰釉',seger:{K2O:0.3,CaO:0.4,MgO:0.3,Al2O3:0.45,SiO2:3.2}},
-  {name:'鉄赤釉',type:'色',temp:'高',desc:'鉄赤・還元炎推奨',seger:{K2O:0.2,CaO:0.5,MgO:0.1,BaO:0.2,Al2O3:0.3,Fe2O3:0.15,SiO2:2.5}},
-  {name:'ソーダ石灰釉（中火度）',type:'透明',temp:'中',desc:'炻器・タイル向け',seger:{Na2O:0.3,K2O:0.1,CaO:0.5,MgO:0.1,Al2O3:0.4,B2O3:0.1,SiO2:2.5}},
-  {name:'低温ボロン釉',type:'特殊',temp:'低',desc:'アンティーク風低温釉',seger:{Na2O:0.2,K2O:0.1,CaO:0.2,ZnO:0.2,BaO:0.3,Al2O3:0.2,B2O3:0.4,SiO2:1.5}},
-];
-const TYPECOL={透明:'bi',マット:'bs',乳濁:'bs',色:'bw',特殊:'bi'};
+<!-- ===== 焼成曲線（区切り線・模式図） ===== -->
+<div class="curve-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <polyline points="0,110 180,104 360,86 560,52 720,22 820,14 900,14 960,40 1060,82 1200,108" />
+  </svg>
+  <p class="mono curve-note">FIRING CURVE ― 模式</p>
+</div>
 
-/* ゼーゲル式から酸化焼成予測色（HSL）を計算 */
-function glazeColorHsl(sg){
-  const norm=getMolNorm(sg);
-  const fe=norm['Fe2O3']||0,co=norm['CoO']||0,cu=norm['CuO']||0,mn=norm['MnO2']||0,cr=norm['Cr2O3']||0;
-  const zr=norm['ZrO2']||0,al=norm['Al2O3']||0,si=norm['SiO2']||0;
-  const tot=fe+co+cu+mn+cr;
+<!-- ===== 苔と水（帯） ===== -->
+<figure class="band reveal">
+  <img src="images/moss.webp" alt="苔むした筧から水が落ち、水面に輪が広がる" loading="lazy">
+</figure>
 
-  // ベース：白土＋透明釉（アイボリー）
-  let h=38,s=14,l=88;
+<!-- ===== −60m 理と火 ===== -->
+<section id="philosophy" class="stratum" data-depth="−60m">
+  <div class="stratum-head reveal">
+    <p class="depth-tag mono">−60m ／ STRATUM 03</p>
+    <h2>理と火<span class="sub">原初の荒々しさと、極限の緻密さ</span></h2>
+  </div>
 
-  if(tot<0.005){
-    // 無着色
-    if(zr>0.1){h=40;s=10;l=92;}        // 乳白
-    else if(al>0.5&&si<3){h=38;s=8;l=85;} // マット
-    else{h=38;s=14;l=88;}              // 透明
-  } else {
-    // 着色剤が支配的なものを計算
-    let hSum=0,sSum=0,lSum=0,wSum=0;
-    const addColor=(ch,cs,cl,w)=>{hSum+=ch*w;sSum+=cs*w;lSum+=cl*w;wSum+=w;};
+  <div class="contrast">
+    <div class="contrast-side outer reveal">
+      <p class="mono side-tag">OUTSIDE ― 外</p>
+      <figure class="img-frame"><img src="images/work-03.webp" alt="外側に荒い削りを残した黒い器" loading="lazy"></figure>
+      <p class="contrast-copy">外は、荒ぶる鉱物の記憶。</p>
+      <p>玄武岩、花崗岩、珪石。鉱物を内包した土の荒い削りや歪み、釉をかけないような生々しい大地の質感を残す。</p>
+    </div>
+    <div class="contrast-side inner reveal">
+      <p class="mono side-tag">INSIDE ― 内</p>
+      <figure class="img-frame"><img src="images/work-02.webp" alt="縁が波打つ、内側に白と藍の釉が溜まった器" loading="lazy"></figure>
+      <p class="contrast-copy">内は、茶の色を映す静かな白。</p>
+      <p>白磁、青磁、灰釉。茶の湯や煎茶の色を最も美しく映し出す、滑らかな内側を備える。</p>
+    </div>
+  </div>
 
-    if(fe>0.001){
-      if(fe<0.05)     addColor(185,22,72,fe*20);  // 青磁：青灰
-      else if(fe<0.15)addColor(32, 55,55,fe*8);   // 鉄黄褐
-      else if(fe<0.35)addColor(20, 60,42,fe*5);   // 鉄赤
-      else            addColor(18, 45,22,fe*3);   // 天目（黒褐）
-    }
-    if(co>0.001){
-      if(co<0.03)addColor(220,55,62,co*40);  // 淡青
-      else       addColor(220,65,35,co*30);  // 濃青
-    }
-    if(cu>0.001){
-      if(cu<0.05)addColor(168,40,62,cu*25);  // 淡緑
-      else       addColor(148,55,45,cu*18);  // 緑
-    }
-    if(mn>0.001){
-      if(mn<0.1)addColor(285,30,62,mn*15);  // 淡紫
-      else      addColor(280,35,38,mn*10);  // 茶紫
-    }
-    if(cr>0.001)addColor(110,38,42,cr*12);  // 暗緑
+  <div class="function reveal">
+    <p class="lead">荒々しさと緻密さは、矛盾しない。</p>
+    <ul class="spec">
+      <li><span class="mono">01</span>口当たりの薄さ</li>
+      <li><span class="mono">02</span>液切れの鋭い注ぎ口</li>
+      <li><span class="mono">03</span>茶筅を振りやすい、広い見込み</li>
+      <li><span class="mono">04</span>二重構造による断熱性</li>
+    </ul>
+    <p class="note">荒ぶる造形のうちに、使い手への徹底した配慮と機能設計を貫く。</p>
+  </div>
+</section>
 
-    if(wSum>0){
-      h=hSum/wSum; s=sSum/wSum; l=lSum/wSum;
-      // 乳濁でブレンド
-      if(zr>0.1){s*=(1-zr*1.5);l=l+(90-l)*zr*0.8;}
-      // マットで彩度落とす
-      if(al>0.5){s=Math.max(0,s-al*10);}
-    }
-  }
-  return{h:Math.round(h),s:Math.round(Math.max(0,Math.min(100,s))),l:Math.round(Math.max(10,Math.min(95,l)))};
-}
+<!-- ===== −120m 鉱脈（作品） ===== -->
+<section id="works" class="stratum vein" data-depth="−120m">
+  <div class="stratum-head reveal">
+    <p class="depth-tag mono">−120m ／ VEIN</p>
+    <h2>作品<span class="sub">鉱脈に行き当たる</span></h2>
+  </div>
 
-/* 背景輝度に応じてテキスト色を決定 */
-function textColorFor(l){return l>58?'rgba(0,0,0,0.75)':'rgba(255,255,255,0.9)';}
-function subTextColorFor(l){return l>58?'rgba(0,0,0,0.50)':'rgba(255,255,255,0.65)';}
+  <div class="works-grid">
+    <figure class="work reveal">
+      <div class="img-frame"><img src="images/work-01.webp" alt="黒と白の釉が流れ、内側に淡い青がのぞく丸い器" loading="lazy"></div>
+    </figure>
+    <figure class="work reveal">
+      <div class="img-frame"><img src="images/work-02.webp" alt="縁が波打ち、内側に藍の釉が溜まる器" loading="lazy"></div>
+    </figure>
+    <figure class="work reveal">
+      <div class="img-frame"><img src="images/work-03.webp" alt="荒い削りに黒釉をかけた器" loading="lazy"></div>
+    </figure>
+    <figure class="work reveal">
+      <div class="img-frame"><img src="images/work-04.webp" alt="焼成前の素地。花のように縁が裂けた大鉢" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
 
-function buildDbFormula(sg,textL){
-  const norm=getMolNorm(sg),keys=Object.keys(sg);
-  const fi=keys.filter(k=>FLUX.includes(k)&&norm[k]>0.001),ai=keys.filter(k=>AMP.includes(k)&&norm[k]>0.001),si=keys.filter(k=>SIL.includes(k)&&norm[k]>0.001),ci=keys.filter(k=>COL.includes(k)&&norm[k]>0.001);
-  // 暗背景時は色を明るく調整
-  const dark=textL<=58;
-  const cFlux=dark?'#7dd4a8':'#2d6a4f';
-  const cAmp=dark?'#93c5f5':'#1a4a7a';
-  const cSil=dark?'#f0a07a':'#8b3a1a';
-  const cCol=dark?'#f0c070':'#854F0B';
-  const ps=(ids,col)=>ids.map(k=>`<span style="color:${col}">${f2(norm[k])} ${JN[k]}</span>`).join(' + ');
-  let h='';
-  const fp=[...(fi.length?[ps(fi,cFlux)]:[]),(ci.length?ps(ci,cCol):'')].filter(Boolean);
-  if(fp.length)h+=`<div>${fp.join(' + ')}</div>`;
-  if(ai.length)h+=`<div>${ps(ai,cAmp)}</div>`;
-  if(si.length)h+=`<div>${ps(si,cSil)}</div>`;
-  return h;
-}
+<!-- ===== 釉薬ツールへの導線 ===== -->
+<section id="tool" class="stratum tool" data-depth="−120m">
+  <a class="tool-card reveal" href="glaze-simulator/">
+    <p class="depth-tag mono">TOOL ／ SegerCalc</p>
+    <h2 class="tool-title">釉薬の色シミュレーション<span class="sub">ゼーゲル式計算ツール（無料）</span></h2>
+    <p class="tool-text">目標の色から着色剤の量を逆算し、ゼーゲル式・原料配合・結晶釉の焼成スケジュールまで試せる、制作のために作った道具を公開しています。</p>
+    <span class="tool-go mono">OPEN →</span>
+  </a>
+</section>
 
-function renderDB(){
-  const filt=document.getElementById('db-filter').value,tFilt=document.getElementById('db-temp').value;
-  const items=DB.filter(d=>(!filt||d.type.includes(filt))&&(!tFilt||d.temp===tFilt));
-  document.getElementById('db-count').textContent=items.length+'件';
-  document.getElementById('db-grid').innerHTML=items.map(d=>{
-    const {h,s,l}=glazeColorHsl(d.seger);
-    const bgCss=`hsl(${h},${s}%,${l}%)`;
-    const tc=textColorFor(l);
-    const sc=subTextColorFor(l);
-    const dark=l<=58;
-    // タグの背景を半透明で調整
-    const tagBg=dark?'rgba(255,255,255,0.18)':'rgba(0,0,0,0.10)';
-    const tagTc=dark?'rgba(255,255,255,0.85)':'rgba(0,0,0,0.60)';
-    return`<div class="db-card" onclick="loadGlaze(${DB.indexOf(d)})" style="background:${bgCss};border-color:${dark?'rgba(255,255,255,0.15)':'rgba(0,0,0,0.10)'}">
-      <div class="db-name" style="color:${tc}">${d.name}</div>
-      <div class="db-sub" style="color:${sc}">${d.desc}</div>
-      <span class="db-tag" style="background:${tagBg};color:${tagTc};margin-right:4px">${d.type}</span><span class="db-tag" style="background:${tagBg};color:${tagTc}">${d.temp}火度</span>
-      <div class="db-formula" style="margin-top:5px">${buildDbFormula(d.seger,l)}</div>
-    </div>`;
-  }).join('');
-}
-function loadGlaze(i){
-  const d=DB[i];
-  OXIDS.forEach(k=>{const el=document.getElementById(k);if(el){el.value=(d.seger[k]||0).toFixed(2);fromMol(k);}});
-  setMode('mol');recalc();subNav('mol');
-}
+<!-- ===== 連絡先 ===== -->
+<section id="contact" class="contact" data-depth="地上">
+  <div class="stratum-head reveal">
+    <p class="depth-tag mono">↑ SURFACE ／ CONTACT</p>
+    <h2>連絡<span class="sub">ご依頼・お問い合わせ</span></h2>
+  </div>
+  <!-- メールアドレスと Instagram のURLを書き換えてください -->
+  <dl class="contact-list reveal">
+    <div><dt class="mono">MAIL</dt><dd><a href="mailto:kazuma@jinmatsu.jp">kazuma@jinmatsu.jp</a></dd></div>
+    <div><dt class="mono">INSTAGRAM</dt><dd><a href="https://www.instagram.com/jinmatsuk/" target="_blank" rel="noopener">@jinmatsuk</a></dd></div>
+    <div><dt class="mono">BASE</dt><dd>愛知県瀬戸市</dd></div>
+  </dl>
+  <figure class="qr reveal">
+    <img src="images/instagram-qr.png" alt="Instagram @jinmatsuk のQRコード" width="200" height="200" loading="lazy">
+    <figcaption class="mono">INSTAGRAM ― @jinmatsuk</figcaption>
+  </figure>
+</section>
 
-/* ===== 色から逆算 ===== */
-function hsl2rgb(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[Math.round(f(0)*255),Math.round(f(8)*255),Math.round(f(4)*255)];}
-function rgb2hex(r,g,b){return'#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');}
-function pctToTemp(pct){return Math.round(lerp(1000,1320,pct/100));}
-const COLOR_REGIONS=[
-  {name:'鉄黄〜鉄褐色系',hMin:20,hMax:50,sMin:20,colorKey:'fe',feRange:[0.05,0.25]},
-  {name:'鉄赤〜飴色系',hMin:0,hMax:25,sMin:20,colorKey:'fe',feRange:[0.15,0.40]},
-  {name:'天目系（黒褐）',hMin:0,hMax:360,sMax:40,lMax:30,colorKey:'fe',feRange:[0.35,0.60]},
-  {name:'青磁系（青灰）',hMin:140,hMax:210,sMin:10,sMax:40,colorKey:'fe',feRange:[0.01,0.05]},
-  {name:'酸化コバルト（青）',hMin:200,hMax:260,sMin:30,colorKey:'co',coRange:[0.01,0.06]},
-  {name:'酸化銅（緑）',hMin:100,hMax:180,sMin:25,colorKey:'cu',cuRange:[0.02,0.10]},
-  {name:'酸化マンガン（紫）',hMin:260,hMax:320,sMin:15,colorKey:'mn',mnRange:[0.03,0.15]},
-  {name:'酸化クロム（暗緑）',hMin:80,hMax:140,sMin:10,sMax:35,colorKey:'cr',crRange:[0.01,0.05]},
-  {name:'コバルト＋銅（青緑）',hMin:160,hMax:210,sMin:35,colorKey:'cuco',coRange:[0.01,0.03],cuRange:[0.02,0.05]},
-];
-function matchRegion(h,s,l){
-  if(s<=15)return{name:'透明・無着色',colorKey:null};
-  if(l<=30&&s<=40)return{name:'天目系（黒褐）',colorKey:'fe',feRange:[0.35,0.60]};
-  for(const r of COLOR_REGIONS){
-    const hOk=h>=r.hMin&&h<=r.hMax;
-    const sOk=(r.sMin===undefined||s>=r.sMin)&&(r.sMax===undefined||s<=r.sMax);
-    const lOk=r.lMax===undefined||l<=r.lMax;
-    if(hOk&&sOk&&lOk)return r;
-  }
-  return{name:'その他（参考値）',colorKey:'fe',feRange:[0.01,0.10]};
-}
-function calcColorants(region,h,s,l){
-  const intensity=Math.min(1,(s-10)/60),darkness=1-l/90;
-  const c={fe:0,co:0,cu:0,mn:0,cr:0};
-  if(!region.colorKey)return c;
-  if(region.feRange){const[lo,hi]=region.feRange;c.fe=+lerp(lo,hi,Math.min(1,intensity*0.7+darkness*0.3)).toFixed(3);}
-  if(region.coRange){const[lo,hi]=region.coRange;c.co=+lerp(lo,hi,intensity).toFixed(3);}
-  if(region.cuRange){const[lo,hi]=region.cuRange;c.cu=+lerp(lo,hi,intensity).toFixed(3);}
-  if(region.mnRange){const[lo,hi]=region.mnRange;c.mn=+lerp(lo,hi,intensity).toFixed(3);}
-  if(region.crRange){const[lo,hi]=region.crRange;c.cr=+lerp(lo,hi,intensity).toFixed(3);}
-  return c;
-}
-function colorName(h,s,l){
-  if(s<15)return l>70?'乳白・透明系':'暗灰・黒系';
-  if(l<30)return '黒褐系';
-  if(h<20||h>=340)return '赤・赤褐系';
-  if(h<50)return '橙・黄褐系';
-  if(h<80)return '黄・黄緑系';
-  if(h<150)return '緑系';
-  if(h<200)return '青緑・青磁系';
-  if(h<260)return '青・瑠璃系';
-  if(h<300)return '青紫・紫系';
-  if(h<340)return '紫・茶紫系';
-  return '赤系';
-}
-let atmosMode='oxid';
-function setAtmos(m){
-  atmosMode=m;
-  document.getElementById('btn-oxid').classList.toggle('on',m==='oxid');
-  document.getElementById('btn-redu').classList.toggle('on',m==='redu');
-  document.getElementById('atmos-hint').textContent=m==='oxid'?'酸化：通常の発色':'還元：Fe→青みがかり、Cu→赤銅、Co→深青（あくまで予測）';
-  updateColor();
-}
+</main>
 
-/* HSL を RGB に変換して混合するためのヘルパー */
-function hsl2hslObj(h,s,l){return{h,s,l};}
-function blendHsl(a,b,t){
-  // 色相は角度補間
-  let dh=b.h-a.h;
-  if(dh>180)dh-=360;if(dh<-180)dh+=360;
-  return{h:(a.h+dh*t+360)%360,s:a.s+(b.s-a.s)*t,l:a.l+(b.l-a.l)*t};
-}
+<footer class="site-footer">
+  <img class="footer-kamon" src="images/kamon.webp" alt="" width="640" height="640" loading="lazy">
+  <p class="footer-links"><a href="glaze-simulator/">釉薬の色シミュレーション・ゼーゲル式計算ツール</a></p>
+  <p class="mono">© 甚松一真 JINMATSU KAZUMA</p>
+</footer>
 
-/* 粘土ベース色 */
-const CLAY_HSL={
-  white:{h:40,s:18,l:88},   // 白磁っぽいアイボリー
-  red:  {h:18,s:48,l:62},   // 赤土らしい赤褐
-  black:{h:25,s:12,l:25},   // 黒土・暗褐色
-};
-
-function updateColor(){
-  const h=+document.getElementById('sl-hue').value;
-  const s=+document.getElementById('sl-sat').value;
-  const l=+document.getElementById('sl-lit').value;
-  const matt=+document.getElementById('sl-matt').value;
-  const opac=+document.getElementById('sl-opac').value;
-  const temp=+document.getElementById('sl-temp').value;
-  const clay=document.querySelector('input[name="clay-color"]:checked').value;
-
-  document.getElementById('out-hue').textContent=h;
-  document.getElementById('out-sat').textContent=s+'%';
-  document.getElementById('out-lit').textContent=l+'%';
-  document.getElementById('out-matt').textContent=matt+'%';
-  document.getElementById('out-opac').textContent=opac+'%';
-  document.getElementById('out-temp').textContent=temp+'%';
-  document.getElementById('out-temp-c').textContent=pctToTemp(temp)+'℃';
-
-  const region=matchRegion(h,s,l);
-  let c=calcColorants(region,h,s,l);
-  const al=lerp(0.25,0.65,matt/100);
-  const si=lerp(1.2,4.0,temp/100);
-  const zr=lerp(0,0.30,opac/100);
-  const degC=pctToTemp(temp);
-
-  /* ── 還元焼成による発色変化 ── */
-  let reduNote='';
-  if(atmosMode==='redu'){
-    // Fe: 酸化鉄は還元で青みがかる（色相を青寄りに）
-    // Co: より深い青
-    // Cu: 赤銅色に変化
-    reduNote=[];
-    if(c.fe>0.001)reduNote.push('Fe → 青みがかった発色');
-    if(c.cu>0.001)reduNote.push('Cu → 赤〜銅色に変化');
-    if(c.co>0.001)reduNote.push('Co → より深い青');
-    reduNote=reduNote.join('、');
-  }
-
-  /* ── 予測色を合成 ── */
-  // 1. 釉薬の基本色（入力 HSL）
-  let glazeH=h, glazeS=s, glazeL=l;
-
-  // 2. 還元による色相・彩度シフト
-  if(atmosMode==='redu'){
-    if(c.fe>0.001){
-      // 鉄は還元で青方向へシフト
-      glazeH=(glazeH+lerp(0,40,Math.min(c.fe/0.3,1))+360)%360;
-      glazeS=Math.min(100,glazeS+5);
-    }
-    if(c.cu>0.001){
-      // 銅は赤銅色へ（H=15付近）
-      const cuBlend=Math.min(c.cu/0.05,1);
-      glazeH=glazeH*(1-cuBlend)+15*cuBlend;
-      glazeS=Math.min(100,glazeS+lerp(0,30,cuBlend));
-      glazeL=Math.max(20,glazeL-lerp(0,15,cuBlend));
-    }
-    if(c.co>0.001){
-      glazeL=Math.max(15,glazeL-lerp(0,10,Math.min(c.co/0.04,1)));
-    }
-  }
-
-  // 3. 艶（マット）→彩度・明度を落とす
-  const mattFactor=matt/100;
-  glazeS=Math.max(0,glazeS-mattFactor*25);
-  glazeL=lerp(glazeL,glazeL*0.88+8,mattFactor*0.6);
-
-  // 4. 乳濁 → 白方向にブレンド
-  const opacFactor=opac/100;
-  const blendedObj=blendHsl({h:glazeH,s:glazeS,l:glazeL},{h:40,s:15,l:90},opacFactor*0.75);
-  glazeH=blendedObj.h; glazeS=blendedObj.s; glazeL=blendedObj.l;
-
-  // 5. 焼成温度→高温で発色が深まる（明度微調整）
-  const tempEffect=lerp(-3,5,(temp-50)/50);
-  glazeL=Math.max(10,Math.min(95,glazeL+tempEffect));
-
-  // 6. 粘土色を透かす（透明度が高いほど粘土が見える）
-  // 着色剤少＝透明釉寄り = 粘土影響大
-  const colorIntensity=Math.min(1,(c.fe+c.co*3+c.cu*2+c.mn+c.cr)*4+opacFactor);
-  const clayTransparency=Math.max(0,1-colorIntensity)*0.5;
-  const clayBase=CLAY_HSL[clay];
-  const finalObj=blendHsl({h:glazeH,s:glazeS,l:glazeL},clayBase,clayTransparency);
-  const finalH=finalObj.h, finalS=finalObj.s, finalL=finalObj.l;
-
-  // プレビュー更新
-  const finalHsl=`hsl(${finalH.toFixed(0)},${finalS.toFixed(0)}%,${finalL.toFixed(0)}%)`;
-  document.getElementById('big-swatch').style.background=finalHsl;
-  document.getElementById('hsl-text').textContent=`H${finalH.toFixed(0)} S${finalS.toFixed(0)} L${finalL.toFixed(0)}`;
-  document.getElementById('color-name').textContent=
-    atmosMode==='redu'?colorName(finalH,finalS,finalL)+'（還元予測）':colorName(h,s,l);
-
-  // ストリップ：粘土色から釉薬色まで8段階
-  const clayHsl=`hsl(${clayBase.h},${clayBase.s}%,${clayBase.l}%)`;
-  document.getElementById('strip').innerHTML=[...Array(8)].map((_,i)=>{
-    const t2=i/7;
-    const o=blendHsl(clayBase,{h:finalH,s:finalS,l:finalL},t2);
-    return`<div class="strip-chip" style="background:hsl(${o.h.toFixed(0)},${o.s.toFixed(0)}%,${o.l.toFixed(0)}%)"></div>`;
-  }).join('');
-
-  // ゼーゲル式
-  const fp=['0.30 K₂O','0.50 CaO','0.20 MgO'];
-  if(c.fe>0)fp.push(`${f2(c.fe)} Fe₂O₃`);
-  if(c.co>0)fp.push(`${f2(c.co)} CoO`);
-  if(c.cu>0)fp.push(`${f2(c.cu)} CuO`);
-  if(c.mn>0)fp.push(`${f2(c.mn)} MnO₂`);
-  if(c.cr>0)fp.push(`${f2(c.cr)} Cr₂O₃`);
-  let fh=`<div><span class="fg">${fp.join(' + ')}</span></div>`;
-  fh+=`<div><span class="fa">${f2(al)} Al₂O₃</span></div>`;
-  let sp=`${f2(si)} SiO₂`;if(zr>0)sp+=` + ${f2(zr)} ZrO₂`;
-  fh+=`<div><span class="fs">${sp}</span></div>`;
-  document.getElementById('c-formula-out').innerHTML=fh;
-  let tb='';
-  if(si<1.5)tb='<span class="badge bw">低火度 〜1100℃</span>';
-  else if(si<2.5)tb='<span class="badge bi">中火度 1100〜1200℃</span>';
-  else if(si<4.0)tb='<span class="badge bs">高火度 1200〜1280℃</span>';
-  else tb='<span class="badge bs">超高火度 1280℃〜</span>';
-  document.getElementById('c-temp-badge').innerHTML=tb;
-
-  // 着色剤カード
-  const colorants=[
-    {label:'酸化鉄',sub:'Fe₂O₃',val:c.fe,mw:MW.Fe2O3,note:atmosMode==='redu'?'還元→青みがかり':(c.fe<0.05?'青磁系':c.fe<0.15?'黄褐系':c.fe<0.35?'鉄赤系':'天目系')},
-    {label:'酸化コバルト',sub:'CoO',val:c.co,mw:MW.CoO,note:atmosMode==='redu'?'還元→深い青':(c.co<0.03?'淡青系':'濃青系')},
-    {label:'酸化銅',sub:'CuO',val:c.cu,mw:MW.CuO,note:atmosMode==='redu'?'還元→赤〜銅色':(c.cu<0.05?'淡緑系':'緑系')},
-    {label:'酸化マンガン',sub:'MnO₂',val:c.mn,mw:MW.MnO2,note:c.mn<0.1?'淡紫系':'茶紫系'},
-    {label:'酸化クロム',sub:'Cr₂O₃',val:c.cr,mw:MW.Cr2O3,note:'暗緑系'},
-    {label:'アルミナ',sub:'Al₂O₃',val:al,mw:MW.Al2O3,note:al>0.5?'マット傾向':'光沢傾向'},
-    {label:'珪酸',sub:'SiO₂',val:si,mw:MW.SiO2,note:`目安 ${degC}℃`},
-    {label:'ジルコニア',sub:'ZrO₂',val:zr,mw:MW.ZrO2,note:zr>0.1?'乳濁あり':''},
-  ].filter(x=>x.val>0.001);
-  document.getElementById('c-result-grid').innerHTML=colorants.map(x=>{
-    const gVal=(x.val*x.mw).toFixed(2);
-    return`<div class="colorant-item">
-      <div class="colorant-label">${x.label} <span class="colorant-formula">${x.sub}</span></div>
-      <div class="colorant-vals"><span class="colorant-mol">${f2(x.val)} mol</span><span class="colorant-g">${gVal}g</span></div>
-      ${x.note?`<div class="colorant-note">${x.note}</div>`:''}
-    </div>`;
-  }).join('');
-
-  // カラーパレット（合成済み色）
-  const[rr,gg,bb]=hsl2rgb(finalH,finalS,finalL);
-  const hex=rgb2hex(rr,gg,bb);
-  const palLabel=(atmosMode==='redu'?'還元予測・':'')+{white:'白土',red:'赤土',black:'黒土'}[clay]+'＋'+(region.name||colorName(h,s,l));
-  const palNote=`H${finalH.toFixed(0)} S${finalS.toFixed(0)}% L${finalL.toFixed(0)}%`+(reduNote?'　'+reduNote:'');
-  const chips=[
-    rgb2hex(...hsl2rgb(finalH,finalS,Math.min(90,finalL+18))),
-    hex,
-    rgb2hex(...hsl2rgb(finalH,finalS,Math.max(10,finalL-15))),
-    rgb2hex(...hsl2rgb(finalH,finalS,Math.max(10,finalL-30))),
-  ];
-  let entries=`<div class="pal-row"><div class="pal-sw" style="background:${hex}"></div><div class="pal-info"><div class="pal-name">${palLabel}</div><div class="pal-note">${palNote}</div><div class="pal-chips">${chips.map(x=>`<div class="chip" style="background:${x}"></div>`).join('')}</div></div></div>`;
-
-  // 粘土色参考
-  entries+=`<div class="pal-row"><div class="pal-sw" style="background:hsl(${clayBase.h},${clayBase.s}%,${clayBase.l}%)"></div><div class="pal-info"><div class="pal-name">素地（${{white:'白土',red:'赤土',black:'黒土'}[clay]}）</div><div class="pal-note">釉薬の薄いところから透ける色</div></div></div>`;
-
-  if(zr>0.05)entries+=`<div class="pal-row"><div class="pal-sw" style="background:#e8e4d8"></div><div class="pal-info"><div class="pal-name">乳濁傾向あり</div><div class="pal-note">ZrO₂による白濁</div><div class="pal-chips">${['#f5f3ee','#ede9df','#e0dbd0','#d0c9bb'].map(x=>`<div class="chip" style="background:${x}"></div>`).join('')}</div></div></div>`;
-  if(matt>60)entries+=`<div class="pal-row"><div class="pal-sw" style="background:#c8c0a8"></div><div class="pal-info"><div class="pal-name">マット傾向</div><div class="pal-note">高アルミナ → 艶消し・彩度低下</div><div class="pal-chips">${['#dedad0','#ccc8bc','#b8b4a8','#a4a094'].map(x=>`<div class="chip" style="background:${x}"></div>`).join('')}</div></div></div>`;
-  document.getElementById('c-pal-out').innerHTML=entries;
-
-  // 結晶釉タブに色を引き渡す（地色＝合成済み最終色、結晶色＝着色剤から推定）
-  colorTabFinalH=Math.round(finalH);
-  colorTabFinalS=Math.round(Math.max(0,finalS));
-  colorTabFinalL=Math.round(Math.max(10,finalL));
-  // 結晶色：着色剤があればその色系、なければ地色より明るい同系色
-  const totalCol=c.fe+c.co+c.cu+c.mn+c.cr;
-  if(totalCol>0.001){
-    // 着色剤の主色を結晶色に（地色より明度高め）
-    colorTabCryH=Math.round(finalH);
-    colorTabCryS=Math.round(Math.min(100,finalS*1.3));
-    colorTabCryL=Math.round(Math.min(90,finalL+25));
-  } else {
-    colorTabCryH=Math.round(finalH);
-    colorTabCryS=Math.round(Math.min(60,finalS+15));
-    colorTabCryL=Math.round(Math.min(90,finalL+30));
-  }
-}
-
-/* ===== 結晶釉シミュレーター ===== */
-let crySeeds=[];
-function seedCry(n,maxR,W,H){
-  crySeeds=[];
-  const rng=s=>{let x=Math.sin(s+1)*99991;return x-Math.floor(x);};
-  const placed=[];
-  let attempts=0;
-  for(let i=0;i<n&&attempts<n*20;i++,attempts++){
-    const r=maxR*(0.45+rng(i*3+0.1)*0.55);
-    const x=r*1.5+rng(i*7)*( W-r*3);
-    const y=r*1.5+rng(i*13)*(H-r*3);
-    // 他の結晶と重なりすぎないようにチェック
-    const overlap=placed.some(p=>{
-      const dx=p.x-x,dy=p.y-y;
-      return Math.sqrt(dx*dx+dy*dy)<(p.r+r)*1.1;
-    });
-    if(!overlap){
-      placed.push({x,y,r,angle:rng(i*5)*Math.PI*2});
-      crySeeds.push({x,y,r,angle:rng(i*5)*Math.PI*2});
-    }
-  }
-}
-function hslToRgb(h,s,l){
-  s/=100;l/=100;
-  const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
-  return[f(0)*255,f(8)*255,f(4)*255];
-}
-function drawOneCrystal(ctx,cx,cy,r,angle,cr,cg,cb,alpha){
-  /* 実際の結晶釉に近いビジュアル：
-     - 外側：薄いグロー（溶けた釉薬の広がり）
-     - 中間：複数の放射状リング（結晶の成長層）
-     - 放射アーム：細い扇状（マクロ結晶の繊維）
-     - 中心：明るい核（種結晶） */
-
-  // 1. 外グロー（釉薬の溶け広がり）
-  const g1=ctx.createRadialGradient(cx,cy,r*0.3,cx,cy,r*1.8);
-  g1.addColorStop(0,`rgba(${cr},${cg},${cb},${alpha*0.25})`);
-  g1.addColorStop(0.5,`rgba(${cr},${cg},${cb},${alpha*0.10})`);
-  g1.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
-  ctx.beginPath();ctx.arc(cx,cy,r*1.8,0,Math.PI*2);
-  ctx.fillStyle=g1;ctx.fill();
-
-  // 2. 成長リング（年輪状）
-  const rings=[0.95,0.75,0.55,0.35];
-  rings.forEach((rf,i)=>{
-    const a2=alpha*(0.55-i*0.1);
-    ctx.beginPath();ctx.arc(cx,cy,r*rf,0,Math.PI*2);
-    ctx.strokeStyle=`rgba(${cr},${cg},${cb},${a2})`;
-    ctx.lineWidth=r*0.04+i*0.5;
-    ctx.stroke();
-  });
-
-  // 3. 放射繊維（扇形に広がる）
-  const numArms=12;
-  for(let a=0;a<numArms;a++){
-    const th=angle+a*(Math.PI*2/numArms);
-    // 繊維は扇形にランダムな揺れを持たせる
-    const rng=(s)=>{let x=Math.sin(s)*9999;return x-Math.floor(x);};
-    const jitter=(rng(a*7+cx)-.5)*0.15;
-    ctx.save();
-    ctx.translate(cx,cy);ctx.rotate(th+jitter);
-    // 外側に向かって細くなるグラデライン
-    const lg=ctx.createLinearGradient(r*0.2,0,r*0.92,0);
-    lg.addColorStop(0,`rgba(${cr},${cg},${cb},${alpha*0.7})`);
-    lg.addColorStop(0.6,`rgba(${cr},${cg},${cb},${alpha*0.45})`);
-    lg.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
-    ctx.beginPath();ctx.moveTo(r*0.2,0);ctx.lineTo(r*0.92,0);
-    ctx.strokeStyle=lg;
-    ctx.lineWidth=Math.max(0.6,r*0.025);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 4. 中間の明るいリング
-  const g2=ctx.createRadialGradient(cx,cy,r*0.1,cx,cy,r*0.38);
-  g2.addColorStop(0,`rgba(${Math.min(255,cr+60)},${Math.min(255,cg+60)},${Math.min(255,cb+60)},${alpha*0.9})`);
-  g2.addColorStop(0.5,`rgba(${cr},${cg},${cb},${alpha*0.6})`);
-  g2.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
-  ctx.beginPath();ctx.arc(cx,cy,r*0.38,0,Math.PI*2);
-  ctx.fillStyle=g2;ctx.fill();
-
-  // 5. 中心核（白っぽく輝く）
-  const g3=ctx.createRadialGradient(cx,cy,0,cx,cy,r*0.14);
-  g3.addColorStop(0,`rgba(255,255,255,${alpha*0.95})`);
-  g3.addColorStop(0.5,`rgba(${Math.min(255,cr+80)},${Math.min(255,cg+80)},${Math.min(255,cb+80)},${alpha*0.8})`);
-  g3.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
-  ctx.beginPath();ctx.arc(cx,cy,r*0.14,0,Math.PI*2);
-  ctx.fillStyle=g3;ctx.fill();
-}
-
-/* 色から逆算タブの最終合成色を保持する変数 */
-let colorTabFinalH=200, colorTabFinalS=35, colorTabFinalL=28;
-let colorTabCryH=55, colorTabCryS=80, colorTabCryL=75;
-
-function drawCrystalPreview(){
-  const zno=(+document.getElementById('cry-zno').value)/100;
-  const tio2=(+document.getElementById('cry-tio2').value)/100;
-  const csize=+document.getElementById('cry-size').value;
-  const dens=+document.getElementById('cry-density').value;
-
-  document.getElementById('v-cry-zno').textContent=zno.toFixed(2);
-  document.getElementById('v-cry-tio2').textContent=tio2.toFixed(2);
-  document.getElementById('v-cry-size').textContent=csize;
-  document.getElementById('v-cry-density').textContent=dens;
-
-  // 色から逆算タブの色を使用
-  const bh=colorTabFinalH, bs=colorTabFinalS, bl=colorTabFinalL;
-  const ch=colorTabCryH, cs=colorTabCryS, cl=colorTabCryL;
-
-  // 色情報ラベル更新
-  const infoEl=document.getElementById('cry-color-info');
-  if(infoEl)infoEl.textContent=`地色 H${bh} S${bs} L${bl} ／ 結晶 H${ch} S${cs} L${cl}`;
-
-  const canvas=document.getElementById('cry-canvas');
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
-  const W=canvas.width,H=canvas.height;
-  ctx.clearRect(0,0,W,H);
-  const[br,bg,bb]=hslToRgb(bh,bs,bl);
-
-  // 地色ベース
-  ctx.fillStyle=`rgb(${br},${bg},${bb})`;ctx.fillRect(0,0,W,H);
-
-  // 釉薬らしい深みのある色むら（暗め）
-  for(let i=0;i<8;i++){
-    const x=(i*137+53)%W,y=(i*179+41)%H;
-    const g=ctx.createRadialGradient(x,y,0,x,y,W*0.4);
-    const dark=i%2===0;
-    const dr=dark?Math.max(0,br-30):Math.min(255,br+15);
-    const dg=dark?Math.max(0,bg-30):Math.min(255,bg+15);
-    const db=dark?Math.max(0,bb-30):Math.min(255,bb+15);
-    g.addColorStop(0,`rgba(${dr},${dg},${db},0.18)`);
-    g.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  }
-
-  // 再生成条件：密度かサイズが変わったとき
-  if(crySeeds.length!==dens||Math.abs((crySeeds[0]?.r||0)-csize)>csize*0.3){
-    seedCry(dens,csize,W,H);
-  }
-  const[cr2,cg2,cb2]=hslToRgb(ch,cs,cl);
-  const alpha=Math.min(1,0.45+zno*0.8);
-  crySeeds.forEach(c=>drawOneCrystal(ctx,c.x,c.y,c.r,c.angle,cr2,cg2,cb2,alpha));
-
-  const znoOk=zno>=0.3&&zno<=0.8;
-  const tio2Ok=tio2>=0.05&&tio2<=0.25;
-  const score=(znoOk?2:0)+(tio2Ok?1:0);
-  const badges=['<span class="badge br">結晶化困難</span>','<span class="badge bw">条件要調整</span>','<span class="badge bi">結晶化可能</span>','<span class="badge bs">結晶化しやすい</span>'];
-  const condEl=document.getElementById('cry-condition');
-  if(condEl)condEl.innerHTML=badges[Math.min(score,3)];
-
-  // 結晶サイズが保持温度・保持時間に影響
-  // サイズ5〜60 → 小さいほど低温・短時間、大きいほど高温・長時間
-  const sizeRatio=csize/30; // 基準30
-  const holdT=Math.round((zno>0.5?1060:1040)+lerp(-15,20,(csize-5)/55));
-  const holdMin=Math.round((zno*180+tio2*60)*lerp(0.4,1.8,(csize-5)/55));
-  const sizeNote=csize<15?'小さめ（〜15mm級）':csize<35?'中サイズ（15〜35mm級）':'大きめ（35mm〜）';
-
-  const pgEl=document.getElementById('cry-param-grid');
-  if(pgEl)pgEl.innerHTML=[
-    {label:'ZnO（結晶核）',val:zno.toFixed(2)+' mol'},
-    {label:'TiO₂（析出促進）',val:tio2.toFixed(2)+' mol'},
-    {label:'保持温度（目安）',val:holdT+'℃'},
-    {label:'保持時間（目安）',val:holdMin+'分'},
-    {label:'結晶サイズ目標',val:sizeNote},
-    {label:'密度',val:dens+'個'},
-  ].map(p=>`<div style="background:var(--surface2);border-radius:var(--r);padding:.6rem .8rem"><div style="font-size:11px;color:var(--text2);margin-bottom:2px">${p.label}</div><div style="font-size:13px;font-weight:700;color:var(--text);font-family:'DM Mono',monospace">${p.val}</div></div>`).join('');
-
-  const schEl=document.getElementById('cry-schedule');
-  if(schEl)schEl.innerHTML=[
-    {c:'#c8622a',t:'昇温',d:`室温 → 1280℃（約3〜4時間）`},
-    {c:'#c8622a',t:'ピーク',d:`1280℃ で 10〜15分保持`},
-    {c:'#1a4a7a',t:'急冷',d:`1280℃ → ${holdT+30}℃（30〜40分で急冷）`},
-    {c:'#2d6a4f',t:'保持①',d:`${holdT+30}〜${holdT}℃ / ${Math.round(holdMin*0.6)}分保持`},
-    {c:'#2d6a4f',t:'保持②',d:`${holdT}〜${holdT-30}℃ / ${Math.round(holdMin*0.4)}分保持`},
-    {c:'#6b6050',t:'冷却',d:`${holdT-30}℃ → 室温（自然冷却）`},
-  ].map((s,i,arr)=>`
-    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);padding:4px 0">
-      <div style="width:8px;height:8px;border-radius:50%;background:${s.c};flex-shrink:0"></div>
-      <div><strong style="color:var(--text);font-size:12px">${s.t}</strong><span style="margin-left:6px;color:var(--text3)">${s.d}</span></div>
-    </div>${i<arr.length-1?'<div style="width:1px;height:8px;background:var(--border);margin:0 3.5px"></div>':''}`).join('');
-
-  const advices=[];
-  if(!znoOk&&zno<0.3)advices.push('ZnO 0.3mol以上が結晶核形成の目安です（現在少なめ）');
-  if(!znoOk&&zno>0.8)advices.push('ZnO過多（0.8mol超）は失透・マット化しやすいです');
-  if(znoOk)advices.push('ZnO量は結晶化に適した範囲です');
-  if(tio2<0.05)advices.push('TiO₂を少量（0.05〜0.15mol）加えると結晶析出を促進できます');
-  if(tio2Ok)advices.push('TiO₂量は適切です。結晶析出を助けます');
-  if(tio2>0.25)advices.push('TiO₂過多は乳濁化・白濁の原因になります');
-  if(csize<15)advices.push(`小サイズ設定：保持温度低め（${holdT}℃）・短時間（${holdMin}分）が目安`);
-  else if(csize>35)advices.push(`大サイズ設定：保持温度高め（${holdT}℃）・長時間（${holdMin}分）が必要。釉垂れに注意`);
-  else advices.push(`中サイズ設定：保持温度 ${holdT}℃ / 保持時間 ${holdMin}分が目安`);
-  advices.push('釉薬は厚め（2〜4mm）にかけると結晶が発達しやすいです');
-  advices.push('SiO₂は2.5〜3.5molが結晶釉の標準範囲です');
-  const advEl=document.getElementById('cry-advice');
-  if(advEl)advEl.innerHTML=advices.map(a=>`<div style="font-size:11px;color:var(--text2);padding-left:.8rem;position:relative;margin-bottom:3px"><span style="position:absolute;left:0;color:var(--text3)">·</span>${a}</div>`).join('');
-}
-
-function mainTab(t){
-  document.querySelectorAll('.htab').forEach((b,i)=>b.classList.toggle('on',['color','calc'][i]===t));
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-  document.getElementById('pg-'+t).classList.add('on');
-  window.scrollTo(0,0);
-}
-function subNav(pg){
-  const names=['mol','wt','mat','db'];
-  document.querySelectorAll('.subnav-btn').forEach((b,i)=>b.classList.toggle('on',names[i]===pg));
-  document.querySelectorAll('.subpage').forEach(p=>p.classList.remove('on'));
-  document.getElementById('sp-'+pg).classList.add('on');
-}
-
-setMode('mol');recalcWt();recalcMat();renderDB();updateColor();drawCrystalPreview();
-</script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>
