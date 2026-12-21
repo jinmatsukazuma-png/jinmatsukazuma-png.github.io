@@ -127,12 +127,17 @@
     if (stage) {
       var st = stage.getBoundingClientRect();
       var span = stage.offsetHeight - vh;
-      // PC：画面に固定して払う／スマホ：画面上部に近づくほど払う
-      var np = span > vh * 0.3
-        ? Math.max(0, Math.min(1, -st.top / span))
-        : Math.max(0, Math.min(1, (vh * 0.05 - st.top) / (vh * 0.55)));
-      var eased = np < 0.15 ? 0 : Math.min(1, (np - 0.15) / 0.7);
-      eased = eased * eased * (3 - 2 * eased);
+      // PC：画面に固定して払う／スマホ：章の頭が画面の下から上がってくる間に、暖簾が消えて系譜が現れる
+      var np, eased;
+      if (window.matchMedia('(max-width: 960px)').matches) {
+        np = Math.max(0, Math.min(1, (vh * 1.0 - st.top) / (vh * 0.4)));
+        eased = np * np * (3 - 2 * np);
+      } else {
+        np = Math.max(0, Math.min(1, -st.top / Math.max(1, span)));
+        eased = np < 0.15 ? 0 : Math.min(1, (np - 0.15) / 0.7);
+        eased = eased * eased * (3 - 2 * eased);
+      }
+      stage.style.setProperty('--np', eased.toFixed(3));
       panels.forEach(function (pn) { pn.style.setProperty('--p', eased.toFixed(3)); });
     }
     var max = document.documentElement.scrollHeight - vh;

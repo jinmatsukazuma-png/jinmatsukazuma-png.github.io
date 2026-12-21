@@ -293,7 +293,7 @@ main { position: relative; overflow: clip; }
   .split-ch { transform: none; opacity: 1; transition: none; }
   .vein-line { display: none; }
   .noren { display: none; }
-  .noren-behind { opacity: 1; }
+  .noren-behind { opacity: 1 !important; }
   .noren-stage { height: auto; }
   .noren-sticky { position: static; height: auto; }
 }
@@ -306,7 +306,8 @@ main { position: relative; overflow: clip; }
   .noren-print { width: calc(400% + 12px); left: calc(var(--i) * (-100% - 4px)); }
   .noren-stage { height: auto; }
   .noren-sticky { position: relative; height: auto; display: block; }
-  .noren-behind { padding-top: 90px; }
+  .noren-behind { padding-top: 90px; opacity: min(1, calc(var(--np, 0) * 2)); }
+  .noren-panel { opacity: max(0, calc(1 - var(--p) * 2)); }
   .noren-content .img-frame img { max-height: none; }
   .two-col, .contrast { grid-template-columns: 1fr; gap: 48px; }
   .three-col { grid-template-columns: 1fr; gap: 40px; }
