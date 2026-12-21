@@ -130,7 +130,7 @@
       // PC：画面に固定して払う／スマホ：章の頭が画面の下から上がってくる間に、暖簾が消えて系譜が現れる
       var np, eased;
       if (window.matchMedia('(max-width: 960px)').matches) {
-        np = Math.max(0, Math.min(1, (vh * 1.0 - st.top) / (vh * 0.4)));
+        np = Math.max(0, Math.min(1, (vh * 0.62 - st.top) / (vh * 0.4)));
         eased = np * np * (3 - 2 * np);
       } else {
         np = Math.max(0, Math.min(1, -st.top / Math.max(1, span)));

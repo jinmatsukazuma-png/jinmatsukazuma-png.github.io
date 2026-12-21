@@ -306,8 +306,8 @@ main { position: relative; overflow: clip; }
   .noren-print { width: calc(400% + 12px); left: calc(var(--i) * (-100% - 4px)); }
   .noren-stage { height: auto; }
   .noren-sticky { position: relative; height: auto; display: block; }
-  .noren-behind { padding-top: 90px; opacity: min(1, calc(var(--np, 0) * 2)); }
-  .noren-panel { opacity: max(0, calc(1 - var(--p) * 2)); }
+  .noren-behind { padding-top: 90px; opacity: min(1, calc(var(--np, 0) * 1.5)); }
+  .noren-panel { opacity: max(0, calc(1 - var(--p) * 1.3)); }
   .noren-content .img-frame img { max-height: none; }
   .two-col, .contrast { grid-template-columns: 1fr; gap: 48px; }
   .three-col { grid-template-columns: 1fr; gap: 40px; }
