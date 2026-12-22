@@ -204,6 +204,7 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .contact-list a:hover { color: var(--accent); }
 
 .qr { margin: 48px 0 0; display: flex; align-items: center; gap: 24px; }
+.qr a { display: block; line-height: 0; }
 .qr img { width: 140px; height: 140px; background: #fff; padding: 10px; border-radius: 2px; }
 .qr figcaption { font-size: 10px; color: var(--feldspar); }
 
