@@ -69,6 +69,8 @@ header{background:var(--surface);border-bottom:0.5px solid var(--border2);paddin
 main{max-width:1100px;margin:0 auto;padding:1.5rem 1.5rem 3rem}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
 @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.cry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.25rem;align-items:start}
+@media(max-width:760px){.cry-grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1rem 1.25rem;margin-bottom:.75rem}
 .card:last-child{margin-bottom:0}
 .sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
@@ -332,7 +334,7 @@ select{font-family:inherit;font-size:13px;background:var(--surface2);border:0.5p
     <div style="font-size:11px;color:var(--text3);margin-bottom:.75rem;line-height:1.6">
       上の色が地色・結晶色に自動反映されます。ZnO・TiO₂・サイズで焼成条件を確認できます。
     </div>
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.25rem;align-items:start">
+    <div class="cry-grid">
 
       <!-- 左：スライダー＋スケジュール -->
       <div>
