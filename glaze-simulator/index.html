@@ -79,7 +79,16 @@ main{max-width:1100px;margin:0 auto;padding:1.5rem 1.5rem 3rem}
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
 @media(max-width:760px){.two-col{grid-template-columns:1fr}}
 .cry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.25rem;align-items:start}
-@media(max-width:760px){.cry-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .cry-grid{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .cry-left,.cry-right{display:contents}
+  .cry-preview{order:1;position:sticky;top:52px;z-index:50;background:var(--surface);padding:.5rem 0 .4rem;border-bottom:0.5px solid var(--border)}
+  .cry-preview canvas{width:min(100%,240px)!important;margin:0 auto}
+  .cry-preview>div{justify-content:center}
+  .cry-sliders{order:2}
+  .cry-sched{order:3}
+  .cry-eval{order:4}
+}
 .card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rl);padding:1rem 1.25rem;margin-bottom:.75rem}
 .card:last-child{margin-bottom:0}
 .sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
@@ -346,7 +355,8 @@ select{font-family:inherit;font-size:13px;background:var(--surface2);border:0.5p
     <div class="cry-grid">
 
       <!-- 左：スライダー＋スケジュール -->
-      <div>
+      <div class="cry-left">
+       <div class="cry-sliders">
         <div class="sl-row">
           <span class="sl-label-wrap"><span class="sl-name">ZnO量</span><span class="sl-sub">結晶核 mol</span></span>
           <input type="range" id="cry-zno" min="0" max="100" value="60" step="1" oninput="drawCrystalPreview()">
@@ -367,24 +377,31 @@ select{font-family:inherit;font-size:13px;background:var(--surface2);border:0.5p
           <input type="range" id="cry-density" min="1" max="30" value="12" step="1" oninput="drawCrystalPreview()">
           <span class="sl-val" id="v-cry-density">12</span>
         </div>
+       </div>
 
+       <div class="cry-sched">
         <div class="divider"></div>
         <div class="sec">推奨焼成スケジュール（目安）</div>
         <div id="cry-schedule"></div>
         <div style="font-size:10px;color:var(--text3);margin-top:.4rem;line-height:1.5">ZnO量・釉薬厚みにより調整が必要です。あくまで出発点として参考にしてください。</div>
+       </div>
       </div>
 
       <!-- 右：キャンバス＋条件評価 -->
-      <div>
+      <div class="cry-right">
+       <div class="cry-preview">
         <canvas id="cry-canvas" width="500" height="320" style="width:100%;border-radius:var(--r);border:0.5px solid var(--border);display:block"></canvas>
         <div style="margin-top:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
           <div id="cry-condition"></div>
           <span id="cry-color-info" style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace"></span>
         </div>
+       </div>
+       <div class="cry-eval">
         <div class="divider"></div>
         <div class="sec">結晶化条件の評価</div>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:.6rem" id="cry-param-grid"></div>
         <div id="cry-advice"></div>
+       </div>
       </div>
 
     </div>
