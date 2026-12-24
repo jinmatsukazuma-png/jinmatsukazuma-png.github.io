@@ -247,7 +247,7 @@ ruby rt { font-size: 0.45em; letter-spacing: 0.1em; }
 .noren-print {
   position: absolute; top: 0; bottom: 0; width: calc(400% + 18px);
   left: calc(var(--i) * (-100% - 6px));
-  background: url(../images/kamon.webp) center 50% / min(62%, 78vh) auto no-repeat;
+  background: url(../images/kamon.webp) center 50% / auto 84% no-repeat;
   opacity: 0.92;
 }
 .roots { border-top: none; padding-top: 60px; }
@@ -340,13 +340,14 @@ main { position: relative; overflow: clip; }
 
 /* ---------- 金脈（作品のあと、下から光がにじみ、連絡は金の層になる） ---------- */
 :root { --gold: #b08a45; --gold-ink: #1f1a12; }
-.tool, .contact { position: relative; isolation: isolate; }
-.tool::before, .contact::before {
+#works, .tool, .contact { position: relative; isolation: isolate; }
+#works::before, .tool::before, .contact::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw;
   transform: translateX(-50%); z-index: -1; pointer-events: none;
 }
-.tool::before { background: linear-gradient(to bottom, rgba(176,138,69,0) 0%, rgba(176,138,69,0.16) 100%); }
-.contact::before { background: linear-gradient(to bottom, rgba(176,138,69,0.16) 0%, #8f6f36 24%, #b08a45 44%, #c4a05a 100%); }
+#works::before { background: linear-gradient(to bottom, rgba(176,138,69,0) 0%, rgba(176,138,69,0.06) 45%, rgba(176,138,69,0.16) 100%); }
+.tool::before { background: linear-gradient(to bottom, rgba(176,138,69,0.16) 0%, rgba(176,138,69,0.34) 100%); }
+.contact::before { background: linear-gradient(to bottom, rgba(176,138,69,0.34) 0%, #8f6f36 24%, #b08a45 44%, #c4a05a 100%); }
 .contact { border-top: none; padding-top: 300px; color: var(--gold-ink); }
 .contact h2 { color: var(--gold-ink); }
 .contact .depth-tag { color: #4a3a1c; }
