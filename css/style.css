@@ -365,3 +365,8 @@ body.in-gold .depth-meter { color: rgba(31,26,18,0.75); }
 body.in-gold .depth-value { color: var(--gold-ink); }
 body.in-gold .depth-line { background: rgba(31,26,18,0.3); }
 body.in-gold .depth-fill { background: var(--gold-ink); }
+
+/* ---------- 美の三つの形（理と火） ---------- */
+.beauty { margin-top: 110px; }
+.beauty .step p:not(.step-mark) + p { margin-top: 0.8em; }
+.beauty-close { margin-top: 90px; max-width: 760px; margin-bottom: 0; }
