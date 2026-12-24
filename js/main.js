@@ -171,3 +171,12 @@
   }
   buildVein(); onScroll();
 })();
+
+// 連絡（金の層）に入ったら、深度計の色を暗くする
+(function () {
+  var c = document.getElementById('contact');
+  if (!c || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { document.body.classList.toggle('in-gold', e.isIntersecting); });
+  }, { rootMargin: '0px 0px -50% 0px' }).observe(c);
+})();
